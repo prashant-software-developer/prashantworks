@@ -20,6 +20,12 @@ export function CompanyIcon({ company, size = "h-14 w-14" }: { company: string; 
           <img src="/img/logos/wispel.svg" alt="Wispel" className="h-1/2 w-1/2" />
         </span>
       );
+    case "AlloBlue":
+      return (
+        <span className={tile}>
+          <img src="/img/logos/alloblue.svg" alt="AlloBlue" className="h-1/2 w-1/2" />
+        </span>
+      );
     case "IIIT Sonepat":
       return (
         <span className={tile} role="img" aria-label="IIIT Sonepat">

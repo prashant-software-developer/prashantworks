@@ -13,6 +13,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /* Things built on my own, each with its screen (Picstone has none saved, so it gets a drawing). */
 const projects = [
+  { name: "AlloBlue", url: "https://alloblue.com/", image: "", text: "A business phone line for small US teams, with Eva, an AI receptionist that answers when nobody can.", tag: "Co-founder" },
   { name: "QriosX", url: "https://www.qriosx.com/", image: "14ea830a66", text: "AI coaching with grit-based challenges, journaling and learning dashboards.", tag: "Design + build" },
   { name: "LinkSaver", url: "https://www.linksaver.in/", image: "4619e38d1d", text: "A resource manager in React and Go, with nested folders and a Chrome extension.", tag: "Design + build" },
   { name: "Cognize", url: "http://cognize.live/", image: "edfbf3a9f7", text: "A lightweight lead board with activity tracking and auto summaries.", tag: "Design + build" },

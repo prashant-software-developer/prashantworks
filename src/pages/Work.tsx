@@ -66,7 +66,7 @@ export default function Work() {
       {/* Own products */}
       <section className="section-y border-t">
         <div className="wrap">
-          <SectionHead eyebrow="Own products" heading={<>Built and run <span className="text-primary">by me</span></>} aside="Products I designed, coded and launched myself." />
+          <SectionHead eyebrow="Own products" heading={<>Built and run <span className="text-primary">by me</span></>} aside="Products I designed, built and launched, on my own or as a co-founder." />
           <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-4 lg:gap-x-14 lg:gap-y-24">
             {own.map((p) => <ProjectCard key={p.slug} p={p} />)}
           </div>

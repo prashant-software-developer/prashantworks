@@ -68,6 +68,31 @@ export const experience = [
     ],
   },
   {
+    role: "Co-founder",
+    company: "AlloBlue",
+    note: "Business phone line with an AI receptionist for small US teams",
+    url: "https://alloblue.com/",
+    period: "Nov 2026 – Present",
+    caseSlug: "alloblue",
+    points: [
+      "Co-founded AlloBlue: a US business number for small teams, with Eva, an AI receptionist that answers when nobody can and sends the team a summary of every call.",
+      "Work on the product end to end: setup in about five minutes with no hardware, a shared conversation hub, and AI summaries and transcripts for every call.",
+      "Eva answers only from what the business gives her and hands every other question to the team.",
+    ],
+  },
+  {
+    role: "Partner, product & engineering",
+    company: "Wispel",
+    note: "Parallel dialer for outbound sales teams · US & UK",
+    url: "https://wispel.app/",
+    period: "Nov 2026 – Present",
+    caseSlug: "wispel",
+    points: [
+      "Back at Wispel as a partner, building and growing the product with the founders.",
+      "Wispel dials five numbers at once and connects a rep only when a person answers, with machine and phone-menu detection, voicemail drops and number health scores.",
+    ],
+  },
+  {
     role: "AI Evaluation Contractor",
     company: "Expert data platforms",
     note: "Coding agents and web UI evaluation",
@@ -107,6 +132,7 @@ export const experience = [
 ];
 
 export const ownProjects = [
+  { name: "AlloBlue", url: "https://alloblue.com/", text: "Co-founder. A business phone line for small US teams, with Eva, an AI receptionist for missed calls." },
   { name: "QriosX", url: "https://www.qriosx.com/", text: "AI coaching with grit-based challenges, journaling and learning dashboards." },
   { name: "LinkSaver", url: "https://www.linksaver.in/", text: "Resource manager in React and Go, with a Chrome extension." },
   { name: "Cognize", url: "http://cognize.live/", text: "Lightweight lead board with activity tracking and auto summaries." },

@@ -215,7 +215,7 @@ export const content: Record<string, CaseContent> = {
   wispel: {
     tagline: "Building a sales engagement platform with the founders, from first sketch to production",
     summary:
-      "At Wispel I was an early engineer and designer working directly with the founders on a sales engagement platform. I shaped the product through research and rapid prototypes, designed the interface and marketing visuals, and built much of it: real-time calling, messaging and email on the front-end, and the services behind it.",
+      "At Wispel I was an early engineer and designer working directly with the founders on a sales engagement platform. I shaped the product through research and rapid prototypes, designed the interface and marketing visuals, and built much of it: real-time calling, messaging and email on the front-end, and the services behind it. In November 2026 I came back as a partner, building and growing Wispel with the founders.",
     seo: {
       title: "Wispel: sales engagement platform",
       description:

@@ -3,7 +3,8 @@ import type { Project } from "./cases/types";
 /**
  * Every project on the site, one row each. Content for each case page lives in src/data/cases/*.ts (keyed by slug).
  * Client names are anonymised; names kept are Prashant's own products, Figma Community files, names he already
- * published on the old site, and his two employers (Ringover and Wispel, shown as in-house work, not as clients).
+ * published on the old site, and his two employers (Ringover and Wispel, shown as in-house work, not as clients). Since Nov 2026 he is a partner at Wispel
+ * and co-founder of AlloBlue (shown as an own product).
  */
 
 const ringoverScreens = [
@@ -15,7 +16,7 @@ const ringoverScreens = [
 export const projects: Project[] = [
   /* ---------- In-house (employment, not client work) ---------- */
   { slug: "ringover", title: "Ringover", short: "Conversational AI for sales teams", kind: "inhouse", category: "AI products", role: "Product designer (in-house)", scope: ["Product thinking", "UX research", "Interaction design", "UI design", "Design system", "Front-end"], platforms: ["Web", "iOS", "Android", "Browser extension"], icon: "voice", cover: "98cce517ef", screens: ringoverScreens, featured: true },
-  { slug: "wispel", title: "Wispel", short: "AI parallel dialer for sales teams", kind: "inhouse", category: "SaaS", role: "Software developer & product designer (in-house)", scope: ["Product vision", "UI design", "Design system", "Front-end", "Back-end", "Marketing visuals"], platforms: ["Web", "Chrome extension"], icon: "phone", cover: "d70b058239", screens: ["d70b058239"] },
+  { slug: "wispel", title: "Wispel", short: "AI parallel dialer for sales teams", kind: "inhouse", category: "SaaS", role: "Software developer & product designer (in-house); partner since Nov 2026", scope: ["Product vision", "UI design", "Design system", "Front-end", "Back-end", "Marketing visuals"], platforms: ["Web", "Chrome extension"], icon: "phone", cover: "d70b058239", screens: ["d70b058239"] },
 
   /* ---------- Freelance & studio ---------- */
   { slug: "agentic-soc-platform", title: "Agentic SOC Platform", short: "AI agents for security operations", kind: "freelance", category: "AI products", role: "Product design", scope: ["Product strategy", "UX", "UI design", "Data visualisation", "Design system"], platforms: ["Web"], icon: "shield", cover: "923bbdccf8", screens: ["soc/02", "soc/03", "soc/04", "soc/05", "soc/06", "soc/07", "soc/08", "soc/09", "soc/10", "soc/11", "soc/12", "soc/14"], status: "Ongoing", featured: true, legacy: ["soc-intelligence"] },
@@ -71,6 +72,7 @@ export const projects: Project[] = [
   { slug: "hero-section-explorations", title: "Hero Section Explorations", short: "Ten ways to open a website", kind: "freelance", category: "Websites", role: "Product design", scope: ["Visual design", "Layout"], platforms: ["Web"], icon: "layout", screens: [] },
 
   /* ---------- Own products ---------- */
+  { slug: "alloblue", title: "AlloBlue", short: "Business phone with an AI receptionist", kind: "own", category: "AI products", role: "Co-founder", scope: ["Product", "AI receptionist", "UX", "Pricing"], platforms: ["Web"], icon: "phone", screens: [], status: "Co-founded · Live" },
   { slug: "qriosx", title: "QriosX", short: "AI career growth companion", kind: "own", category: "AI products", role: "Design + development", scope: ["Product", "UX", "UI design", "Design system", "Front-end"], platforms: ["Web"], icon: "spark", cover: "14ea830a66", screens: ["10443a3814", "9fbde4bde5", "1f466df2b8", "0fae3984cf", "e71c65c0cb", "49b766aa43"], featured: true, legacy: ["qrios-x"] },
   { slug: "linksaver", title: "LinkSaver", short: "Smart resource manager", kind: "own", category: "SaaS", role: "Design + development", scope: ["Product", "UX", "UI design", "React", "Go back-end", "Chrome extension"], platforms: ["Web", "Chrome extension"], icon: "link", cover: "4619e38d1d", screens: ["4619e38d1d"] },
   { slug: "cognize", title: "Cognize", short: "Lightweight lead board", kind: "own", category: "SaaS", role: "Design + development", scope: ["Product", "UX", "UI design", "Front-end"], platforms: ["Web"], icon: "users", cover: "edfbf3a9f7", screens: ["edfbf3a9f7"] },
