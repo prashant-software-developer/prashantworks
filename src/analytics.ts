@@ -1,4 +1,5 @@
-/** Google Analytics 4. Runs only on the live site, so local testing isn't counted. */
+/** Google Analytics 4 and Vercel custom events. Run only on the live site, so local testing isn't counted. */
+import { track } from "@vercel/analytics";
 const GA_ID = "G-N1JJK5RD84";
 
 type Gtag = (...args: unknown[]) => void;
@@ -31,4 +32,15 @@ export function initAnalytics() {
 export function trackPageView(path: string) {
   if (!enabled() || !window.gtag) return;
   window.gtag("event", "page_view", { page_path: path, page_location: location.href, page_title: document.title });
+}
+
+/** A conversion step (book_click, booking_made, email_click, whatsapp_click), sent to GA4 and Vercel. */
+export function trackEvent(name: string, params: Record<string, string> = {}) {
+  if (!enabled()) return;
+  try {
+    window.gtag?.("event", name, params);
+    track(name, params);
+  } catch {
+    /* analytics must never break the page */
+  }
 }

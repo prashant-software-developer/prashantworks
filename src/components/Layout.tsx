@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { trackEvent } from "../analytics";
 import { contact } from "../data/site";
 
 const nav = [
   { to: "/work", label: "Work" },
   { to: "/services", label: "Services" },
-  { to: "/ai-training", label: "AI Training" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
 ];
@@ -15,7 +15,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 /** The one action this site is built for. */
 export function BookButton({ topic, label = "Book a free call", className = "" }: { topic?: string; label?: string; className?: string }) {
   return (
-    <Link to={topic ? `/book?topic=${topic}` : "/book"} className={`btn-primary ${className}`}>
+    <Link to={topic ? `/book?topic=${topic}` : "/book"} onClick={() => trackEvent("book_click", { topic: topic ?? "general", from: typeof location !== "undefined" ? location.pathname : "" })} className={`btn-primary ${className}`}>
       {label}
     </Link>
   );
@@ -119,7 +119,8 @@ export function Closing({ eyebrow = "Next step", heading, body, topic, label, no
               <BookButton topic={topic} label={label} />
               {note ? <p className="mt-5 text-small text-muted-foreground">{note}</p> : <Reassure className="mt-5" />}
               <p className="mt-8 text-small text-muted-foreground">
-                Prefer email? <a href={`mailto:${contact.email}`} className="select-all text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">{contact.email}</a>
+                Prefer to write? <a href={`mailto:${contact.email}?subject=Free%20teardown`} onClick={() => trackEvent("email_click", { from: "closing" })} className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Email a link</a> or{" "}
+                <a href={`https://wa.me/${contact.phoneHref.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hi Prashant, I'd like a free teardown of my product: ")}`} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { from: "closing" })} className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">message on WhatsApp</a>.
               </p>
             </div>
           </div>

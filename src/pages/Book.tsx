@@ -2,16 +2,20 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTitle } from "../components/useTitle";
 import { contact } from "../data/site";
+import { trackEvent } from "../analytics";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const CAL_LINK = "prashantkumarsingh/free-product-discovery-call";
 
 /* The heading and talking points follow the button the visitor clicked. */
 const TOPICS = {
+  audit: { heading: "Let's test your AI feature.", cover: ["What the feature does", "Where it goes wrong today", "A fixed audit plan and date"], note: "AI reliability audit" },
+  production: { heading: "Let's get your prototype ready.", cover: ["Your prototype and stack", "A free one-page teardown", "Fixed price and timeline"], note: "Prototype to production" },
+  feature: { heading: "Let's scope your AI feature.", cover: ["The user job it serves", "How it handles wrong answers", "Fixed price and timeline"], note: "AI feature sprint" },
   product: { heading: "Let's plan your product.", cover: ["What you're building", "A free one-page teardown", "Fixed price and timeline"], note: "Product" },
   data: { heading: "Let's scope your AI data.", cover: ["Task type and volume", "A free 48-hour task review", "A 10-task paid pilot"], note: "AI training data" },
   hire: { heading: "Let's talk about the role.", cover: ["The team and the role", "Where I can help first", "Terms and start date"], note: "Role" },
-  general: { heading: "Let's talk about your idea.", cover: ["Your goals", "A free review", "A clear next step"], note: "" },
+  general: { heading: "Let's talk about your product.", cover: ["What you're building", "A free one-page teardown", "A clear next step"], note: "" },
 } as const;
 type Topic = keyof typeof TOPICS;
 
@@ -52,6 +56,7 @@ function useCalInline(el: string, notes: string) {
     });
     ns("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#1a5cf0", "cal-bg-emphasis": "#eef2fd", "cal-border-subtle": "#eceef3", "cal-border": "#e3e6ec" } } });
     ns("on", { action: "linkReady", callback: () => setReady(true) });
+    ns("on", { action: "bookingSuccessful", callback: () => trackEvent("booking_made", { topic: notes || "general" }) });
     const t = window.setTimeout(() => setReady(true), 6000);
     return () => {
       window.clearTimeout(t);
@@ -67,7 +72,7 @@ export default function Book() {
   const raw = params.get("topic") ?? "general";
   const topic: Topic = raw in TOPICS ? (raw as Topic) : "general";
   const t = TOPICS[topic];
-  useTitle("Book a call", "Book a free 30-minute discovery call with Prashant Kumar Singh.");
+  useTitle("Book a call", "Book a free 30-minute call with Prashant Kumar Singh about your AI prototype, product or feature.");
   useCalInline("cal-inline", t.note);
 
   return (
@@ -93,11 +98,11 @@ export default function Book() {
               NDA on request, or send a sanitised sample. Written review within 48 hours.
             </p>
           )}
-          {topic === "product" && (
+          {(topic === "product" || topic === "production" || topic === "feature" || topic === "audit" || topic === "general") && (
             <p className="mx-auto mt-8 max-w-xl text-small text-muted-foreground">
-              Want the free teardown without a call? Email your product link or a short brief to{" "}
+              Rather not call? Email your product link or a short brief to{" "}
               <a href={`mailto:${contact.email}?subject=Free%20one-page%20teardown`} className="text-foreground underline underline-offset-4 hover:text-primary">{contact.email}</a>.
-              You'll get a one-page list of what to fix or cut.
+              You'll get a one-page list of what to keep, fix and cut, within 48 hours.
             </p>
           )}
         </div>

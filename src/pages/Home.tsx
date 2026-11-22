@@ -1,62 +1,46 @@
 import { Link } from "react-router-dom";
-import { Blueprint, DataArt, HeroArt, ProductArt, IllustratedSteps } from "../components/Art";
+import { Blueprint, ChatArt, HeroArt, IllustratedSteps, ReviewArt, StackArt } from "../components/Art";
 import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout";
 import { Glyph } from "../components/Glyphs";
 import { useTitle } from "../components/useTitle";
 import type { IconKey } from "../data/cases/types";
-import { contact, faqs } from "../data/site";
+import { contact, faqs, offers } from "../data/site";
 import { projects } from "../data/projects";
 import { ProjectCard } from "../components/ProjectCard";
 
 /*
- * Page plan (who comes here, and what makes them book):
- *  1. Hero: the outcome in five words, one button, the small print that removes risk.
- *  2. Trust: the kinds of teams I build for.
- *  3. Two doors: founders (build) and AI teams (data). Each starts with a free review.
- *  4. Proof: numbers from real delivery.
- *  5. Work: four projects, screens do the talking.
- *  6. After you book: what happens, so the call feels safe.
- *  7. Prices up front, so nobody books just to ask.
+ * Page plan (Nov 2026 repositioning: AI prototypes into products people trust):
+ *  1. Hero: the promise, one button, the small print that removes risk.
+ *  2. Who it's for.
+ *  3. Three fixed offers, each with a price, a timeline and its own booking topic.
+ *  4. Why me: the three things nobody else in this niche can show together.
+ *  5. Proof: numbers from real delivery.
+ *  6. Work: four projects, screens do the talking.
+ *  7. After you book: what happens, so the call feels safe.
  *  8. Questions people ask before booking.
  *  9. One last button.
  */
 
 const trust: { label: string; icon: IconKey }[] = [
-  { label: "AI startups", icon: "spark" },
+  { label: "Founders with an AI prototype", icon: "spark" },
   { label: "B2B SaaS teams", icon: "layout" },
-  { label: "Design agencies", icon: "users" },
-  { label: "Healthcare & education", icon: "health" },
-  { label: "Frontier AI labs, via FynoLabs", icon: "agent" },
+  { label: "Design and dev agencies", icon: "users" },
+  { label: "AI labs, via FynoLabs", icon: "agent" },
 ];
 
-const doors = [
-  {
-    art: ProductArt,
-    who: "Founders & product teams",
-    title: "Ship your MVP or AI feature",
-    body: "Designed and coded by one person at a fixed price, so nothing gets lost between a designer and a developer. Start with a free one-page teardown of your product or idea.",
-    price: "Fixed-price sprints from $2,000",
-    topic: "product",
-    cta: "Get a free teardown",
-    more: { to: "/services", label: "Services & pricing" },
-  },
-  {
-    art: DataArt,
-    who: "AI labs & data partners",
-    title: "Get benchmark-grade AI data",
-    body: "Coding and evaluation tasks, reviewed in four stages before they ship. Send one task or rubric and get a written review in 48 hours, free.",
-    price: "Paid pilot: 10 tasks in 1 week",
-    topic: "data",
-    cta: "Get a free task review",
-    more: { to: "/ai-training", label: "How I run AI training" },
-  },
+const ART = { review: ReviewArt, stack: StackArt, chat: ChatArt };
+
+const why = [
+  { icon: "agent" as IconKey, title: "I know how models fail", text: "I write evaluation tasks for frontier AI labs: 45 of my 50 Terminal-Bench tasks were accepted. I design your AI feature for the moments it is wrong, and test it before users do." },
+  { icon: "code" as IconKey, title: "Design and code, one person", text: "Figma to React, Node and Python, and out to iPhone and Android from the same code. Nothing gets lost between a designer, a developer and a QA vendor." },
+  { icon: "shield" as IconKey, title: "Proof you can click", text: "Strongroom, my own finance app, is live with sign-in, statement import, voice entry and 28 security checks. Your product gets the same standard." },
 ];
 
-const proof = [
+const proofStats = [
   { value: "22+", label: "Products shipped" },
+  { value: "45/50", label: "Terminal-Bench tasks accepted" },
   { value: "98%", label: "On-time delivery" },
   { value: "3+ yrs", label: "Designing and building" },
-  { value: "4.89/5", label: "Average quality rating" },
 ];
 const statCell = [
   "border-b pr-6 lg:border-b-0 lg:border-r lg:pr-10",
@@ -66,22 +50,13 @@ const statCell = [
 ];
 
 const after = [
-  { when: "Day 1", title: "Free 30-minute call", text: "Your goals, users and constraints. My honest view, even if it's \"don't build this yet\"." },
-  { when: "Within 48 hours", title: "Free review", text: "A one-page teardown of your product, or a written review of one AI task." },
-  { when: "Then", title: "Fixed price, in writing", text: "Scope, price and dates agreed before any work. Paid pilots for AI data." },
+  { when: "Day 1", title: "Free 30-minute call", text: "Your product, your users and what is breaking. My honest view, even if it is \"don't build this yet\"." },
+  { when: "Within 48 hours", title: "Free teardown", text: "A one-page list of what to keep, fix and cut, yours to keep either way." },
+  { when: "Then", title: "Fixed price, in writing", text: "Scope, dates and price agreed before any work starts. Nothing added silently." },
 ];
-
-const prices = [
-  { name: "Flex support", price: "$25", unit: "/ hour", text: "Small tasks and quick fixes." },
-  { name: "Design sprint", price: "$2,000", unit: "fixed", text: "Clickable product design, ready to test." },
-  { name: "MVP sprint", price: "$3,000", unit: "fixed", text: "Designed, built and launched." },
-];
-
-
-
 
 export default function Home() {
-  useTitle("", "Product engineer who designs and builds AI products end to end: fixed-price MVP sprints for founders and benchmark-grade AI data for labs. Start with a free review.");
+  useTitle("", "I turn AI prototypes into products people trust: fixed-price AI reliability audits, prototype-to-production builds and AI feature sprints. Start with a free teardown.");
   // The four strongest projects, all with real product shots.
   // Same kind of image on every card: a plain app screen, framed on the grey panel.
   const picks = [
@@ -108,16 +83,16 @@ export default function Home() {
               Booking December projects
             </p>
             <h1 className="display mt-8">
-              I design and build AI products, <span className="text-primary">end to end.</span>
+              I turn AI prototypes into products <span className="text-primary">people trust.</span>
             </h1>
             <p className="mt-8 max-w-lg text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
-              Product engineer and founder of FynoLabs. I take founders from idea to a live product: the UX, the interface and the code, at a fixed price. One person accountable from the first sketch to launch day.
+              Product engineer who designs, builds and tests AI products. I write evaluation tasks that frontier AI labs accept, so I know where models fail and how to design around it. Fixed price, one person accountable.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <BookButton label="Get a free review" />
-              <Link to="/work" className="text-link text-muted-foreground hover:text-foreground">
-                See the work
-              </Link>
+              <BookButton label="Book a free 30-min call" />
+              <a href="#offers" className="text-link text-muted-foreground hover:text-foreground">
+                See the offers
+              </a>
             </div>
             <Reassure className="mt-4" />
             <Link to="/work/strongroom" className="group mt-10 flex max-w-lg items-center gap-4 border-t pt-6 text-small">
@@ -146,40 +121,66 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Three doors */}
-      <section className="section-y">
+      {/* 3. Offers */}
+      <section id="offers" className="section-y scroll-mt-20">
         <div className="wrap">
           <SectionHead
-            eyebrow="How can I help?"
-            heading={<>Pick what you <span className="text-primary">need.</span></>}
-            aside="Both paths start free, so you can judge the work before paying for it."
+            eyebrow="Three ways to work together"
+            heading={<>Fixed scope, <span className="text-primary">fixed price.</span></>}
+            aside="Every engagement starts with a free 30-minute call or a one-page teardown, so you can judge the work before paying for it."
           />
-          <div className="mt-20 grid gap-8 md:mt-28 lg:mt-32 lg:grid-cols-2 lg:gap-10">
-            {doors.map(({ art: Drawing, who, title, body, price, topic, cta }) => (
-              <Link key={title} to={`/book?topic=${topic}`} className="group flex flex-col border transition-colors duration-300 hover:border-foreground/30">
-                <Blueprint className="h-56 border-b px-8 md:h-64">
-                  <Drawing className="h-full max-h-48 w-full max-w-[18rem]" />
-                </Blueprint>
-                <div className="flex flex-1 flex-col p-8 md:p-12">
-                  <p className="eyebrow">{who}</p>
-                  <h3 className="mt-5 text-2xl font-light tracking-tight">{title}</h3>
-                  <p className="mt-3 flex-1 text-muted-foreground">{body}</p>
-                  <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                    <p className="text-small text-muted-foreground">{price}</p>
-                    <span className="font-medium text-primary underline-offset-4 group-hover:underline">{cta}</span>
+          <div className="mt-20 grid gap-8 md:mt-28 lg:mt-32 lg:grid-cols-3 lg:gap-8">
+            {offers.map((o) => {
+              const Drawing = ART[o.art];
+              const featured = "featured" in o && o.featured;
+              return (
+                <Link key={o.id} to={`/book?topic=${o.id}`} className={`group flex flex-col border transition-colors duration-300 hover:border-foreground/30 ${featured ? "border-primary" : ""}`}>
+                  <Blueprint className="h-48 border-b px-8">
+                    <Drawing className="h-full max-h-40 w-full max-w-[15rem]" />
+                  </Blueprint>
+                  <div className="flex flex-1 flex-col p-8 md:p-10">
+                    <p className="eyebrow">{o.name}</p>
+                    <h3 className="mt-5 text-2xl font-light tracking-tight">{o.title}</h3>
+                    <p className="mt-2 text-small text-muted-foreground">For {o.who.charAt(0).toLowerCase() + o.who.slice(1)}</p>
+                    <p className="mt-5 flex-1 text-muted-foreground">{o.text}</p>
+                    <p className="mt-8 border-t pt-6">
+                      <span className="text-3xl font-light tracking-tight">{o.price}</span>{" "}
+                      <span className="text-small text-muted-foreground">{o.unit}</span>
+                    </p>
+                    <span className="mt-6 font-medium text-primary underline-offset-4 group-hover:underline">{o.cta}</span>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-12 flex flex-col gap-3 border-t pt-8 text-small text-muted-foreground md:flex-row md:justify-between">
+            <p>Starting from an idea? Design sprint $2,000 · MVP sprint $3,000. <Link to="/services" className="text-foreground underline underline-offset-4 hover:text-primary">See all services</Link>.</p>
+            <p>Running an AI training programme? <a href={contact.fynolabs} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">That&rsquo;s FynoLabs</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Why me */}
+      <section className="section-y border-t">
+        <div className="wrap">
+          <SectionHead eyebrow="Why me" heading={<>Built by someone who <span className="text-primary">tests models.</span></>} aside="Most freelancers can build an AI feature. Few can tell you how it will fail." />
+          <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-3 lg:gap-x-14">
+            {why.map((w) => (
+              <div key={w.title} className="border-t pt-8">
+                <Glyph icon={w.icon} className="h-6 w-6 text-primary" />
+                <h3 className="mt-6 text-2xl font-light tracking-tight">{w.title}</h3>
+                <p className="mt-4 text-muted-foreground">{w.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Proof */}
+      {/* 5. Proof */}
       <section aria-label="Track record">
         <div className="wrap">
           <div className="grid grid-cols-2 border-y lg:grid-cols-4">
-            {proof.map((s, i) => (
+            {proofStats.map((s, i) => (
               <div key={s.label} className={`py-14 lg:py-20 ${statCell[i]}`}>
                 <p className="text-section font-light tracking-tight tabular-nums">{s.value}</p>
                 <p className="eyebrow mt-5">{s.label}</p>
@@ -189,7 +190,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Work */}
+      {/* 6. Work */}
       <section className="section-y">
         <div className="wrap">
           <SectionHead eyebrow="Selected work" heading={<>Products I've <span className="text-primary">shipped</span></>} aside="A finance app I built myself, AI agents for security teams, conversational AI for sales and an AI governance console." />
@@ -203,34 +204,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. After you book */}
+      {/* 7. After you book */}
       <section className="section-y border-t">
         <div className="wrap">
           <SectionHead eyebrow="After you book" heading={<>No surprises, <span className="text-primary">from day one.</span></>} />
           <div className="mt-20 md:mt-28">
             <IllustratedSteps steps={after} />
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Prices up front */}
-      <section className="section-y border-t">
-        <div className="wrap">
-          <SectionHead eyebrow="Pricing" heading={<>Clear prices, <span className="text-primary">up front.</span></>} aside="Need something else? We'll shape it on the call." />
-          <div className="mt-20 grid border-t md:mt-28 lg:mt-32 lg:grid-cols-3">
-            {prices.map((p, i) => (
-              <div key={p.name} className={`border-b py-10 lg:border-b-0 lg:py-14 ${i > 0 ? "lg:border-l lg:pl-10" : ""} ${i < 2 ? "lg:pr-10" : ""}`}>
-                <p className="eyebrow">{p.name}</p>
-                <p className="mt-6">
-                  <span className="text-5xl font-light tracking-tight">{p.price}</span> <span className="text-small text-muted-foreground">{p.unit}</span>
-                </p>
-                <p className="mt-3 text-muted-foreground">{p.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t pt-10">
-            <BookButton topic="product" label="Get a quote on a call" />
-            <Link to="/services#pricing" className="text-link text-muted-foreground hover:text-foreground">What's included</Link>
           </div>
         </div>
       </section>

@@ -22,34 +22,52 @@ export const proof = [
   { value: "98%", label: "On-time delivery" },
 ];
 
-/* Services (older site content, kept on /services) */
-export const services = [
+/*
+ * The three fixed offers (Nov 2026 repositioning: "AI prototypes into products people trust").
+ * Prices agreed with Prashant on 23 Nov 2026. Each offer has its own booking topic.
+ */
+export const offers = [
   {
-    art: "product",
-    title: "Product & MVP",
-    text: "From idea to a live product your first users can pay for. Design and engineering by one person, so nothing is lost in handoffs.",
-    items: ["Product design", "Rapid MVP builds", "Landing pages", "Payment integration", "Web & mobile apps"],
+    id: "audit",
+    art: "review",
+    name: "AI reliability audit",
+    who: "Teams with an AI feature in beta or live",
+    title: "Find out where your AI feature breaks",
+    text: "I test your AI feature the way a frontier lab tests a model: real cases from your product, the edge cases users will hit, and how the interface handles a wrong answer. You get a ranked fix list.",
+    price: "$1,500",
+    unit: "fixed · 1 week",
+    items: ["A test set built from your real use cases", "Failure report: wrong, unsafe, slow or confusing", "UX review of how the feature explains itself", "Ranked fix list with effort estimates", "45-minute walkthrough with your team"],
+    cta: "Book an audit call",
   },
   {
-    art: "chat",
-    title: "AI features",
-    text: "LLM features scoped around one user job, grounded in your data, and shipped into your product. Not a slide deck.",
-    items: ["LLM integration", "GPT-based tools", "Voice AI", "AI content assistants", "AI UX consultation"],
-  },
-  {
+    id: "production",
     art: "stack",
-    title: "Technical support",
-    text: "I look after your codebase, deployments and AI systems so the product keeps moving.",
-    items: ["Codebase ownership", "Feature upgrades", "DevOps support", "AI tooling & prompting", "Deployments"],
+    name: "Prototype to production",
+    who: "Founders with a Lovable, Bolt, Cursor or no-code MVP",
+    title: "Turn your prototype into a real product",
+    text: "Your prototype proved the idea. I keep what works and fix what will break with real users: security, data, payments, speed and the rough edges of the interface, with tests so it stays fixed.",
+    price: "from $8,000",
+    unit: "fixed · 3–5 weeks",
+    items: ["Code, security and data review in week one", "Sign-in, payments and data model done properly", "Interface polish and a small design system", "Tests, error tracking and a deploy pipeline", "30 days of support after launch"],
+    cta: "Book a production call",
+    featured: true,
   },
   {
-    art: "data",
-    title: "AI training data",
-    text: "Benchmark-grade coding tasks, evaluations and RLHF for AI labs and data partners. Start with a free review of one task.",
-    items: ["Prompt engineering", "Annotation & labeling", "RLHF & red-teaming", "Benchmark design"],
-    link: "/ai-training",
+    id: "feature",
+    art: "chat",
+    name: "AI feature sprint",
+    who: "SaaS teams adding their first or next AI feature",
+    title: "Ship one AI feature your users trust",
+    text: "One AI feature, scoped around one user job, designed for the moments it is wrong, built into your product and tested with evals before it reaches users.",
+    price: "from $6,000",
+    unit: "fixed · 2–4 weeks",
+    items: ["The feature scoped on one page", "Flow designed for wrong answers and empty states", "Built into your stack with LLM APIs, retrieval or tools", "Evals that show it works before launch", "Launch checklist and monitoring"],
+    cta: "Book a feature call",
   },
 ] as const;
+
+/* Older names kept for structured data (seo.ts). */
+export const services = offers.map((o) => ({ title: o.name, text: o.text, items: [...o.items] }));
 
 /* Experience: Oct 2026 strategic resume, merged with the older site */
 export const experience = [
@@ -156,46 +174,21 @@ export const audiences = [
 ];
 
 export const process = [
-  { when: "Day 1", title: "Free teardown", text: "Send a link or a brief. You get a one-page fix list, free." },
-  { when: "Week 1", title: "Fixed scope", text: "Price, timeline and deliverables in writing before any work starts." },
-  { when: "Weeks 2+", title: "Build and ship", text: "Working builds every few days, then 30 days of support after launch." },
+  { when: "Day 1", title: "Free call or teardown", text: "Send a link or book 30 minutes. You get a one-page list of what to fix, keep or cut, free." },
+  { when: "Within a week", title: "Fixed scope and price", text: "Deliverables, dates and price agreed in writing before any work starts." },
+  { when: "Then", title: "Build, test, ship", text: "Working builds every few days, evals where AI is involved, and 30 days of support after launch." },
 ];
 
-export const pricing = [
-  {
-    name: "Flex support",
-    price: "$25",
-    unit: "/ hour",
-    text: "Small tasks, quick fixes and ongoing work.",
-    items: ["Design & development support", "Pay only for what you use", "Turnaround in 24–48 hours", "Direct 1:1 communication"],
-    cta: "Contact me",
-  },
-  {
-    name: "Design sprint",
-    price: "$2,000",
-    unit: "fixed price",
-    text: "Clickable product design you can test with users and show to investors.",
-    items: ["Complete UI/UX design", "Wireframes + prototypes", "Design system foundations", "2 revision cycles"],
-    cta: "Start a design project",
-    featured: true,
-  },
-  {
-    name: "MVP sprint",
-    price: "$3,000",
-    unit: "fixed price",
-    text: "Designed, built and launched, end to end, at a fixed price.",
-    items: ["Everything in the design sprint", "Frontend + backend", "Cloud deployment", "AI integration", "30 days post-launch support"],
-    cta: "Build with me",
-  },
-];
+export const pricing = offers.map((o) => ({ name: o.name, text: o.text, price: o.price, unit: o.unit }));
 
 /* Questions people ask before booking (home page + FAQ structured data). */
 export const faqs = [
-  { q: "What do I get for free before paying?", a: "Founders get a one-page teardown of their product or AI feature. AI labs and data partners get a written review of one task or rubric within 48 hours. Both are yours to keep, whether we work together or not." },
-  { q: "Is the price really fixed?", a: "Yes. The design sprint is $2,000 and the MVP sprint is $3,000, agreed in writing before work starts. Extra scope is quoted separately, never added silently." },
-  { q: "How do you protect confidential work?", a: "I sign your NDA before seeing anything sensitive, never name clients or programmes in public, and work inside your tools and repositories when you prefer." },
-  { q: "How do I know the AI training quality will hold?", a: "Start with a paid pilot of 10 tasks in one week. You grade every task against your own rubric before deciding to scale. Our work is accepted at 90% with a 4.89/5 average quality rating." },
-  { q: "Can you both design and build?", a: "Yes. I design in Figma and build in React, Next.js, Node.js and Python, so nothing gets lost between design and code." },
-  { q: "Do you work with teams outside India?", a: "Yes. I work remotely and have shipped with teams in the US, Europe, Hong Kong and India, with overlap in US and European hours." },
+  { q: "What do I get for free before paying?", a: "A one-page teardown of your product, prototype or AI feature: what to keep, what to fix and what to cut. Send a link or book a 30-minute call. It is yours to keep, whether we work together or not." },
+  { q: "I built my MVP with Lovable, Bolt or Cursor. Do I have to start over?", a: "Usually not. I review the code in the first week, keep what works and rebuild only the parts that will break with real users, such as sign-in, payments, data and speed." },
+  { q: "What is an eval, and why does my AI feature need one?", a: "An eval is a set of real test cases with a clear pass or fail for each. It tells you whether a change made your AI feature better or worse before users find out. I write evaluation tasks that frontier AI labs accept, and I bring the same discipline to your product." },
+  { q: "Are the prices really fixed?", a: "Yes. Scope, dates and price are agreed in writing before work starts. If you want more, I quote it separately; nothing is added silently." },
+  { q: "How do you protect confidential work?", a: "I sign your NDA before seeing anything sensitive, never name clients in public, and work inside your repositories and tools when you prefer." },
+  { q: "Can you both design and build?", a: "Yes. I design in Figma and build in React, Next.js, Node.js and Python, so nothing gets lost between design and code. I also ship to iPhone and Android from the same code." },
+  { q: "Do you work with teams outside India?", a: "Yes. I work remotely with teams in the US, Europe and Asia, with overlap in US and European hours." },
   { q: "How fast can we start?", a: "Usually within a week of the first call. I reply to every message within one business day." },
 ];
