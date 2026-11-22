@@ -18,7 +18,7 @@ const projects = [
   { name: "QriosX", url: "https://www.qriosx.com/", image: "14ea830a66", text: "AI coaching with grit-based challenges, journaling and learning dashboards.", tag: "Design + build" },
   { name: "LinkSaver", url: "https://www.linksaver.in/", image: "4619e38d1d", text: "A resource manager in React and Go, with nested folders and a Chrome extension.", tag: "Design + build" },
   { name: "Cognize", url: "http://cognize.live/", image: "edfbf3a9f7", text: "A lightweight lead board with activity tracking and auto summaries.", tag: "Design + build" },
-  { name: "Picstone", url: "https://picstone-generative-ai.vercel.app/", image: "", text: "AI story generator: 107K+ views, 11K+ users. Top 5 at a Gen-AI hackathon.", tag: "Hackathon" },
+  { name: "Picstone", url: "https://picstone-generative-ai.vercel.app/", image: "picstone-cover", text: "AI story generator: 107K+ views, 11K+ users. Top 5 at a Gen-AI hackathon.", tag: "Hackathon" },
 ];
 
 /** The hero drawing: me in the middle, the places I've built around me. */

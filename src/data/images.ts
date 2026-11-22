@@ -166,4 +166,5 @@ export const images: Record<string, { w: number; h: number; v: number[] }> = {
   "strongroom/08": { w: 2912, h: 1820, v: [800, 1600, 2400] },
   "strongroom/09": { w: 1080, h: 1350, v: [800] },
   "strongroom-cover": { w: 3200, h: 2400, v: [800, 1600, 2400] },
+  "picstone-cover": { w: 3200, h: 2400, v: [800, 1600, 2400] },
 };

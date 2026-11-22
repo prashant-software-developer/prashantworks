@@ -77,7 +77,7 @@ export const projects: Project[] = [
   { slug: "qriosx", title: "QriosX", short: "AI career growth companion", kind: "own", category: "AI products", role: "Design + development", scope: ["Product", "UX", "UI design", "Design system", "Front-end"], platforms: ["Web"], icon: "spark", cover: "14ea830a66", screens: ["10443a3814", "9fbde4bde5", "1f466df2b8", "0fae3984cf", "e71c65c0cb", "49b766aa43"], featured: true, legacy: ["qrios-x"] },
   { slug: "linksaver", title: "LinkSaver", short: "Smart resource manager", kind: "own", category: "SaaS", role: "Design + development", scope: ["Product", "UX", "UI design", "React", "Go back-end", "Chrome extension"], platforms: ["Web", "Chrome extension"], icon: "link", cover: "4619e38d1d", screens: ["4619e38d1d"] },
   { slug: "cognize", title: "Cognize", short: "Lightweight lead board", kind: "own", category: "SaaS", role: "Design + development", scope: ["Product", "UX", "UI design", "Front-end"], platforms: ["Web"], icon: "users", cover: "edfbf3a9f7", screens: ["edfbf3a9f7"] },
-  { slug: "picstone", title: "Picstone", short: "AI story generator", kind: "own", category: "AI products", role: "Design + development", scope: ["Product", "UX", "UI design", "Front-end", "LLM prompts"], platforms: ["Web"], icon: "book", screens: [] },
+  { slug: "picstone", title: "Picstone", short: "AI story generator", kind: "own", category: "AI products", role: "Design + development", scope: ["Product", "UX", "UI design", "Front-end", "LLM prompts"], platforms: ["Web"], icon: "book", cover: "picstone-cover", screens: ["picstone-cover"] },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
