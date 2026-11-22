@@ -1,20 +1,20 @@
 import { Link } from "react-router-dom";
-import { Blueprint, ChatArt, HeroArt, IllustratedSteps, ReviewArt, StackArt } from "../components/Art";
+import { Blueprint, ChatArt, IllustratedSteps, ReviewArt, StackArt } from "../components/Art";
 import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout";
 import { Glyph } from "../components/Glyphs";
 import { useTitle } from "../components/useTitle";
 import type { IconKey } from "../data/cases/types";
 import { contact, faqs, offers } from "../data/site";
 import { projects } from "../data/projects";
+import { Img } from "../components/Shot";
 import { ProjectCard } from "../components/ProjectCard";
 
 /*
  * Page plan (Nov 2026 repositioning: AI prototypes into products people trust):
- *  1. Hero: the promise, one button, the small print that removes risk.
+ *  1. Hero: the promise, one button, three proof numbers, and Strongroom live as the picture.
  *  2. Who it's for.
  *  3. Three fixed offers, each with a price, a timeline and its own booking topic.
  *  4. Why me: the three things nobody else in this niche can show together.
- *  5. Proof: numbers from real delivery.
  *  6. Work: four projects, screens do the talking.
  *  7. After you book: what happens, so the call feels safe.
  *  8. Questions people ask before booking.
@@ -36,24 +36,57 @@ const why = [
   { icon: "shield" as IconKey, title: "Proof you can click", text: "Strongroom, my own finance app, is live with sign-in, statement import, voice entry and 28 security checks. Your product gets the same standard." },
 ];
 
-const proofStats = [
-  { value: "22+", label: "Products shipped" },
-  { value: "45/50", label: "Terminal-Bench tasks accepted" },
-  { value: "98%", label: "On-time delivery" },
-  { value: "3+ yrs", label: "Designing and building" },
-];
-const statCell = [
-  "border-b pr-6 lg:border-b-0 lg:border-r lg:pr-10",
-  "border-b border-l pl-6 lg:border-b-0 lg:border-l-0 lg:border-r lg:px-10",
-  "pr-6 lg:border-r lg:px-10",
-  "border-l pl-6 lg:border-l-0 lg:pl-10",
-];
 
 const after = [
   { when: "Day 1", title: "Free 30-minute call", text: "Your product, your users and what is breaking. My honest view, even if it is \"don't build this yet\"." },
   { when: "Within 48 hours", title: "Free teardown", text: "A one-page list of what to keep, fix and cut, yours to keep either way." },
   { when: "Then", title: "Fixed price, in writing", text: "Scope, dates and price agreed before any work starts. Nothing added silently." },
 ];
+
+const heroProof = [
+  { value: "22+", label: "products shipped" },
+  { value: "45/50", label: "Terminal-Bench tasks accepted" },
+  { value: "98%", label: "delivered on time" },
+];
+
+/* Real proof instead of abstract art: Strongroom, live, with the checks it shipped with (all from its own test notes). */
+const shipChecks = ["35 unit tests passing", "28 security checks", "Phone-first, from 320 px wide"];
+
+function HeroShowcase() {
+  return (
+    <figure className="relative mx-auto flex max-w-[620px] flex-col sm:block sm:pb-28 lg:ml-auto">
+      <Link to="/work/strongroom" className="group block">
+        <div className="overflow-hidden rounded-[10px] border border-black/10 bg-[#0b0c0f] shadow-[0_40px_80px_-40px_rgba(20,24,40,0.55)] transition-transform duration-500 group-hover:-translate-y-1">
+          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span className="ml-3 truncate rounded bg-white/[0.06] px-3 py-1 font-mono text-[0.68rem] text-white/60">strongroom.fynolabs.si</span>
+          </div>
+          <Img id="strongroom/02" alt="Strongroom home screen: a vault door opening on the total balance" sizes="(min-width: 1024px) 40vw, 92vw" loading="eager" className="block aspect-[16/9] w-full object-cover object-top" />
+        </div>
+      </Link>
+      <div className="relative mt-4 border bg-background p-4 shadow-[0_24px_48px_-28px_rgba(20,24,40,0.45)] sm:absolute sm:-left-6 sm:bottom-0 sm:mt-0 sm:w-[16.5rem] sm:p-5">
+        <p className="eyebrow text-[0.625rem]">Before launch</p>
+        <ul className="mt-3 space-y-2">
+          {shipChecks.map((c) => (
+            <li key={c} className="flex items-start gap-2.5 text-small">
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[3px] h-3.5 w-3.5 shrink-0 text-primary"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" /></svg>
+              {c}
+            </li>
+          ))}
+        </ul>
+        <Link to="/work/strongroom" className="mt-4 block border-t pt-3 text-small text-muted-foreground hover:text-foreground">
+          Strongroom, my own finance app. <span className="text-primary">Case study &rarr;</span>
+        </Link>
+      </div>
+      <div className="order-first mb-3 flex items-center gap-2 self-start border bg-background px-3 py-2 text-[0.75rem] shadow-[0_16px_32px_-20px_rgba(20,24,40,0.4)] sm:absolute sm:-right-4 sm:-top-4 sm:mb-0">
+        <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full rounded-full bg-[#16a34a] opacity-60 motion-safe:animate-ping" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#16a34a]" /></span>
+        Live on web · iPhone &amp; Android builds
+      </div>
+    </figure>
+  );
+}
 
 export default function Home() {
   useTitle("", "I turn AI prototypes into products people trust: fixed-price AI reliability audits, prototype-to-production builds and AI feature sprints. Start with a free teardown.");
@@ -72,8 +105,8 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="pb-16 pt-10 md:pb-24 md:pt-16">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-x-20">
+      <section className="overflow-hidden pb-16 pt-10 md:pb-24 md:pt-14">
+        <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-x-16">
           <div className="lg:col-span-6">
             <p className="eyebrow flex items-center gap-2.5">
               <span className="relative flex h-2 w-2">
@@ -82,26 +115,30 @@ export default function Home() {
               </span>
               Booking December projects
             </p>
-            <h1 className="display mt-8">
-              I turn AI prototypes into products <span className="text-primary">people trust.</span>
+            <h1 className="mt-7 text-[2.6rem] font-light leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[3.6rem] 2xl:text-[4.4rem]">
+              I turn AI prototypes into products <span className="text-primary">people&nbsp;trust.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
-              Product engineer who designs, builds and tests AI products. I write evaluation tasks that frontier AI labs accept, so I know where models fail and how to design around it. Fixed price, one person accountable.
+            <p className="mt-7 max-w-xl text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
+              I design, build and test AI products. I also write evaluation tasks that frontier AI labs accept, so your product is built for the moments the model gets it wrong.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BookButton label="Book a free 30-min call" />
               <a href="#offers" className="text-link text-muted-foreground hover:text-foreground">
                 See the offers
               </a>
             </div>
             <Reassure className="mt-4" />
-            <Link to="/work/strongroom" className="group mt-10 flex max-w-lg items-center gap-4 border-t pt-6 text-small">
-              <span className="eyebrow shrink-0 text-primary">Just shipped</span>
-              <span className="text-muted-foreground group-hover:text-foreground">Strongroom, my finance app for India: web, iPhone and Android, designed and built by me.</span>
-            </Link>
+            <ul className="mt-10 grid max-w-xl grid-cols-3 border-t pt-6">
+              {heroProof.map((h, i) => (
+                <li key={h.label} className={i ? "border-l pl-4 sm:pl-6" : "pr-4"}>
+                  <p className="text-2xl font-light tracking-tight tabular-nums sm:text-3xl">{h.value}</p>
+                  <p className="mt-1 text-[0.75rem] leading-snug text-muted-foreground sm:text-small">{h.label}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="lg:col-span-6">
-            <HeroArt className="mx-auto w-full max-w-[560px]" />
+            <HeroShowcase />
           </div>
         </div>
       </section>
@@ -170,20 +207,6 @@ export default function Home() {
                 <Glyph icon={w.icon} className="h-6 w-6 text-primary" />
                 <h3 className="mt-6 text-2xl font-light tracking-tight">{w.title}</h3>
                 <p className="mt-4 text-muted-foreground">{w.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Proof */}
-      <section aria-label="Track record">
-        <div className="wrap">
-          <div className="grid grid-cols-2 border-y lg:grid-cols-4">
-            {proofStats.map((s, i) => (
-              <div key={s.label} className={`py-14 lg:py-20 ${statCell[i]}`}>
-                <p className="text-section font-light tracking-tight tabular-nums">{s.value}</p>
-                <p className="eyebrow mt-5">{s.label}</p>
               </div>
             ))}
           </div>
