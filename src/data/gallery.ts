@@ -1,5 +1,30 @@
 export const gallery: { id: string; w: number; h: number }[] = [
 {
+"id": "strongroom/02",
+"w": 2880,
+"h": 1800
+},
+{
+"id": "strongroom/04",
+"w": 2880,
+"h": 1800
+},
+{
+"id": "strongroom/03",
+"w": 2880,
+"h": 1800
+},
+{
+"id": "strongroom/07",
+"w": 2880,
+"h": 1800
+},
+{
+"id": "picstone-cover",
+"w": 3200,
+"h": 2400
+},
+{
 "id": "f54fc0e553",
 "w": 1800,
 "h": 1353

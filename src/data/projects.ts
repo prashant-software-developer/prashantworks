@@ -15,7 +15,7 @@ const ringoverScreens = [
 
 export const projects: Project[] = [
   /* ---------- In-house (employment, not client work) ---------- */
-  { slug: "ringover", title: "Ringover", short: "Conversational AI for sales teams", kind: "inhouse", category: "AI products", role: "Product designer (in-house)", scope: ["Product thinking", "UX research", "Interaction design", "UI design", "Design system", "Front-end"], platforms: ["Web", "iOS", "Android", "Browser extension"], icon: "voice", cover: "98cce517ef", screens: ringoverScreens, featured: true },
+  { slug: "ringover", title: "Ringover", short: "Conversational AI for sales teams", kind: "inhouse", category: "AI products", role: "Product engineer (in-house)", scope: ["Product thinking", "UX research", "Interaction design", "UI design", "Design system", "Front-end"], platforms: ["Web", "iOS", "Android", "Browser extension"], icon: "voice", cover: "98cce517ef", screens: ringoverScreens, featured: true },
   { slug: "wispel", title: "Wispel", short: "AI parallel dialer for sales teams", kind: "inhouse", category: "SaaS", role: "Software developer & product designer (in-house); partner since Nov 2026", scope: ["Product vision", "UI design", "Design system", "Front-end", "Back-end", "Marketing visuals"], platforms: ["Web", "Chrome extension"], icon: "phone", cover: "d70b058239", screens: ["d70b058239"] },
 
   /* ---------- Freelance & studio ---------- */

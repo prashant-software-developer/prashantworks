@@ -79,7 +79,7 @@ export default function Book() {
     <section className="pb-24 pt-12 md:pb-32 md:pt-20">
       <div className="wrap">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Free discovery call · 30 minutes</p>
+          <p className="eyebrow">Free call · 30 minutes</p>
           <h1 className="mt-6 text-section font-light tracking-tight">{t.heading}</h1>
           <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-muted-foreground">
             {t.cover.map((c) => (

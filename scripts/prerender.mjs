@@ -64,6 +64,7 @@ const loc = (m) => `${ssr.ORIGIN}${m.path === "/" ? "/" : m.path}`;
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
   metas
+    .filter((m) => m.priority > 0)
     .map((m) => {
       const imgs = (m.images ?? []).map((u) => `<image:image><image:loc>${u}</image:loc></image:image>`).join("");
       return `  <url><loc>${loc(m)}</loc><lastmod>${today}</lastmod><priority>${m.priority}</priority>${imgs}</url>`;
@@ -81,4 +82,4 @@ const lines = ssr.redirects.map((r) => `${r.from}  ${r.to}  301`);
 lines.push("/*  /404.html  404");
 fs.writeFileSync(path.join(dist, "_redirects"), lines.join("\n") + "\n");
 
-console.log(`prerendered ${count} pages, sitemap with ${metas.length} urls, ${ssr.redirects.length} redirects`);
+console.log(`prerendered ${count} pages, sitemap with ${metas.filter((m) => m.priority > 0).length} urls, ${ssr.redirects.length} redirects`);

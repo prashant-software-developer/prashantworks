@@ -3,7 +3,7 @@ import { contact, experience, faqs, pricing, services } from "./data/site";
 import { caseFaq } from "./data/cases/faq";
 import { projects } from "./data/projects";
 import { images } from "./data/images";
-import { posts, postPath, heroStill, wordCount, trackLabel } from "./data/blog";
+import { posts, livePosts, isLive, postPath, heroStill, wordCount, trackLabel } from "./data/blog";
 
 const BUILD_DATE = "2026-11-22";
 
@@ -121,7 +121,9 @@ const imageUrl = (key?: string) => {
   return `${ORIGIN}/img/${key}-${v}.webp`;
 };
 
-const T = (t: string) => `${t} · ${NAME}`;
+const T = (t: string) => (t.length > 42 ? t : `${t} · ${NAME}`);
+/** Search snippets show about 155 characters: cut at a word and end cleanly. */
+const clip = (t: string, n = 155) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)).replace(/[,;:.\s]+$/, "") + "…");
 
 const pages: Omit<Meta, "image">[] = [
   {
@@ -203,7 +205,7 @@ const pages: Omit<Meta, "image">[] = [
         inLanguage: "en",
         author: { "@id": `${ORIGIN}/#person` },
         publisher: { "@id": `${ORIGIN}/#person` },
-        blogPost: posts.map((p) => ({ "@type": "BlogPosting", "@id": `${ORIGIN}${postPath(p)}#post`, headline: p.title, url: `${ORIGIN}${postPath(p)}`, datePublished: p.date })),
+        blogPost: livePosts.map((p) => ({ "@type": "BlogPosting", "@id": `${ORIGIN}${postPath(p)}#post`, headline: p.title, url: `${ORIGIN}${postPath(p)}`, datePublished: p.date })),
       },
       page("/blog", "CollectionPage"),
       crumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }]),
@@ -261,10 +263,10 @@ export function allMeta(): Meta[] {
     out.push({
       path,
       title: T(p.title),
-      description: p.standfirst,
+      description: clip(p.standfirst),
       image,
       images: [image],
-      priority: 0.7,
+      priority: isLive(p) ? 0.7 : 0,
       jsonLd: [
         {
           "@type": "BlogPosting",
@@ -331,7 +333,7 @@ export function llmsText(full: boolean) {
     lines.push(`- [${p.title}: ${p.short}](${ORIGIN}/work/${p.slug}) (${p.kind === "inhouse" ? "in-house" : p.kind === "own" ? "own product" : "freelance"}, ${p.category}): ${c.tagline}`);
   }
   lines.push("", "## Blog", "");
-  for (const p of posts) {
+  for (const p of livePosts) {
     lines.push(`- [${p.title}](${ORIGIN}${postPath(p)}) (${p.date}, ${trackLabel[p.track].toLowerCase()}): ${p.standfirst}`);
     if (full && p.takeaways?.length) for (const k of p.takeaways) lines.push(`  - ${k}`);
   }

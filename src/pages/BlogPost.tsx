@@ -206,7 +206,7 @@ export default function BlogPost() {
         heading={<>{p.cta.label}.<br /><span className="text-primary">No call needed, no commitment.</span></>}
         body={p.track === "Founders" ? "Send your product or idea. You get one page: what to fix, what to cut, what I'd build first." : p.track === "AI labs" ? "Send one task, rubric or test suite. NDA on request, or a sanitised sample. Written review within 48 hours." : "Founders get a one-page teardown. AI labs get a written review of one task within 48 hours."}
         topic={p.cta.topic}
-        label={p.track === "Founders" ? "Send your product for a teardown" : p.track === "AI labs" ? "Send a task for review" : "Get a free review"}
+        label={p.track === "Founders" ? "Send your product for a teardown" : p.track === "AI labs" ? "Send a task for review" : "Book a free 30-min call"}
         note={p.track === "AI labs" ? "Free · Written review in 48 hours · No commitment" : "Free · One page back · No commitment"}
       />
     </>

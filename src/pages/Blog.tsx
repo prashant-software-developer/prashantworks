@@ -56,7 +56,7 @@ export default function Blog() {
               </h1>
             </div>
             <p className="max-w-xl self-end text-body-lg text-muted-foreground lg:col-span-4 lg:text-xl lg:leading-relaxed">
-              Sixty illustrated pieces on building AI products and the data that trains and tests AI models. Every number has a source. Every post ends with a free next step.
+              Illustrated pieces on building AI products people trust, and on the data that trains and tests AI models. A new one every day. Every number has a source.
             </p>
           </div>
         </div>

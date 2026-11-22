@@ -67,7 +67,7 @@ function PicstoneArt() {
 }
 
 export default function About() {
-  useTitle("About", "Prashant Kumar Singh: product engineer and founder of FynoLabs. I design, build and train AI products end to end. Experience, projects and skills.");
+  useTitle("About", "Prashant Kumar Singh: product engineer and founder of FynoLabs. I build AI products and test how they fail. Experience, projects and skills.");
   return (
     <>
       {/* Hero */}
@@ -76,13 +76,13 @@ export default function About() {
           <div className="lg:col-span-6">
             <p className="eyebrow">About</p>
             <h1 className="display mt-8">
-              I build AI products, <span className="text-primary">and the data behind them.</span>
+              I build AI products, <span className="text-primary">and test how they fail.</span>
             </h1>
             <p className="mt-8 max-w-lg text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
               At Ringover I design and ship conversational AI used by global sales teams. At FynoLabs I run AI training programmes for frontier labs and data partners, and I author benchmark tasks myself. In my own time I build products end to end; the latest is Strongroom, a finance app on web, iPhone and Android. You get one person who understands the model, the product and the user.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <BookButton label="Get a free review" />
+              <BookButton label="Book a free 30-min call" />
               <Link to="/work" className="text-link text-muted-foreground hover:text-foreground">See case studies</Link>
             </div>
           </div>

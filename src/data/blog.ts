@@ -472,4 +472,7 @@ const firstWeek: BlogPost[] = [
 export const posts: BlogPost[] = [...firstWeek, ...plan1b1, ...plan1b2, ...plan1b3, ...plan2a, ...plan2b, ...plan2c, ...plan2d];
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug);
-export const sortedPosts = () => [...posts].sort((a, b) => (a.date < b.date ? 1 : -1));
+/** A post is live once its date has arrived (build day, India time). Future posts keep their page but are not listed. */
+export const isLive = (p: BlogPost) => p.date <= __BUILD_DATE__;
+export const livePosts = posts.filter(isLive);
+export const sortedPosts = () => [...livePosts].sort((a, b) => (a.date < b.date ? 1 : -1));

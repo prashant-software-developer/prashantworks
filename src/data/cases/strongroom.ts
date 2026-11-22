@@ -12,7 +12,7 @@ export const content: Record<string, CaseContent> = {
     seo: {
       title: "Strongroom: finance app design and build",
       description:
-        "Strongroom, a personal finance app for India with voice entry, statement import and a 3D vault UI. Designed and built end to end by product engineer Prashant Kumar Singh.",
+        "Strongroom, a finance app for India with voice entry, statement import and a 3D vault interface. Designed and built by product engineer Prashant Kumar Singh.",
       keywords: [
         "personal finance app design case study",
         "fintech app UI design",

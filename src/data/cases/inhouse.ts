@@ -8,7 +8,7 @@ export const content: Record<string, CaseContent> = {
   ringover: {
     tagline: "Designing conversational AI that sales teams use on every call",
     summary:
-      "At Ringover I work as an in-house product designer on Empower, a call intelligence platform for sales teams, and on the products around it: the mobile app, Simless and AIRO Coach. I take features from a fuzzy problem to shipped screens, across web, iOS, Android and browser extensions, and build many of them in code.",
+      "At Ringover I work as an in-house product engineer on Empower, a call intelligence platform for sales teams, and on the products around it: the mobile app, Simless and AIRO Coach. I take features from a fuzzy problem to shipped screens, across web, iOS, Android and browser extensions, and build many of them in code.",
     seo: {
       title: "Ringover: conversational AI product design",
       description:
