@@ -7,12 +7,13 @@ import { Shot } from "../components/Shot";
 import { useTitle } from "../components/useTitle";
 import { contact, experience, skills } from "../data/site";
 
-const SKILL_ICONS: IconKey[] = ["tasks", "shield", "agent", "code", "layout"];
+const SKILL_ICONS: IconKey[] = ["layout", "code", "agent", "tasks", "shield"];
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /* Things built on my own, each with its screen (Picstone has none saved, so it gets a drawing). */
 const projects = [
+  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", image: "strongroom/02", text: "A finance app for India: a 3D vault interface, voice entry and bank statement import, on web, iPhone and Android.", tag: "Design + build", slug: "strongroom" },
   { name: "AlloBlue", url: "https://alloblue.com/", image: "", text: "A business phone line for small US teams, with Eva, an AI receptionist that answers when nobody can.", tag: "Co-founder" },
   { name: "QriosX", url: "https://www.qriosx.com/", image: "14ea830a66", text: "AI coaching with grit-based challenges, journaling and learning dashboards.", tag: "Design + build" },
   { name: "LinkSaver", url: "https://www.linksaver.in/", image: "4619e38d1d", text: "A resource manager in React and Go, with nested folders and a Chrome extension.", tag: "Design + build" },
@@ -78,7 +79,7 @@ export default function About() {
               I build AI products, <span className="text-primary">and the data behind them.</span>
             </h1>
             <p className="mt-8 max-w-lg text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
-              At Ringover I design and ship conversational AI used by global sales teams. At FynoLabs I run AI training programmes for frontier labs and data partners, and I author benchmark tasks myself. You get one person who understands the model, the product and the user.
+              At Ringover I design and ship conversational AI used by global sales teams. At FynoLabs I run AI training programmes for frontier labs and data partners, and I author benchmark tasks myself. In my own time I build products end to end; the latest is Strongroom, a finance app on web, iPhone and Android. You get one person who understands the model, the product and the user.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BookButton label="Get a free review" />
@@ -130,11 +131,15 @@ export default function About() {
       {/* Own projects */}
       <section className="section-y border-t">
         <div className="wrap">
-          <SectionHead eyebrow="Side projects" heading={<>Built on my <span className="text-primary">own</span></>} aside="Products I designed and shipped myself, end to end." />
-          <div className="mt-20 grid gap-x-10 gap-y-20 lg:gap-x-14 lg:gap-y-24 sm:grid-cols-2 md:mt-28 lg:mt-32 lg:grid-cols-4">
+          <SectionHead eyebrow="Side projects" heading={<>Built on my <span className="text-primary">own</span></>} aside="Products I designed and shipped myself, end to end: the clearest proof of how I work." />
+          <div className="mt-20 grid gap-x-10 gap-y-20 lg:gap-x-14 lg:gap-y-24 sm:grid-cols-2 md:mt-28 lg:mt-32 lg:grid-cols-3">
             {projects.map((p) => (
-              <a key={p.name} href={p.url} {...ext} className="group block">
-                {p.image ? <Shot id={p.image} alt={`${p.name} screen`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw" /> : <PicstoneArt />}
+              <a key={p.name} href={"slug" in p && p.slug ? `/work/${p.slug}` : p.url} {...("slug" in p && p.slug ? {} : ext)} className="group block">
+                {p.name === "AlloBlue" ? (
+                  <div className="flex aspect-[4/3] items-center justify-center bg-[hsl(225_20%_96%)]">
+                    <img src="/img/logos/alloblue.svg" alt="AlloBlue logo" className="h-16 w-16" loading="lazy" />
+                  </div>
+                ) : p.image ? <Shot id={p.image} alt={`${p.name} screen`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw" /> : <PicstoneArt />}
                 <p className="eyebrow mt-6">{p.tag}</p>
                 <p className="mt-3 flex items-center justify-between text-title group-hover:text-primary">
                   {p.name}

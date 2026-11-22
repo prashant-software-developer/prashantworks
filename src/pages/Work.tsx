@@ -10,12 +10,15 @@ import { ProjectCard } from "../components/ProjectCard";
 const filters: ("All" | Category)[] = ["All", "AI products", "SaaS", "Mobile apps", "Websites"];
 
 export default function Work() {
-  useTitle("Product design case studies", "57 product design and development case studies: AI products, SaaS platforms, mobile apps and websites, by freelance product designer Prashant Kumar Singh.");
+  useTitle("Product design case studies", "Product design and development case studies: a finance app, AI agents for security teams, conversational AI, SaaS dashboards and mobile apps, by product engineer Prashant Kumar Singh.");
   const [f, setF] = useState<(typeof filters)[number]>("All");
   const inhouse = projects.filter((p) => p.kind === "inhouse");
-  const freelance = projects.filter((p) => p.kind === "freelance");
+  // Client work with real screens gets a card; the rest are written up without screens and listed compactly.
+  const freelance = projects.filter((p) => p.kind === "freelance" && p.screens.length > 0);
+  const more = projects.filter((p) => p.kind === "freelance" && p.screens.length === 0);
   const own = projects.filter((p) => p.kind === "own");
   const list = freelance.filter((p) => f === "All" || p.category === f);
+  const shownFilters = filters.filter((x) => x === "All" || freelance.some((p) => p.category === x));
 
   return (
     <>
@@ -25,18 +28,28 @@ export default function Work() {
             <div className="lg:col-span-8">
               <p className="eyebrow">Work</p>
               <h1 className="display mt-8">
-                Case studies, <span className="text-primary">in depth.</span>
+                Products, <span className="text-primary">shipped.</span>
               </h1>
             </div>
             <p className="max-w-xl self-end text-body-lg text-muted-foreground lg:col-span-4 lg:text-xl lg:leading-relaxed">
-              {projects.length} projects. Each one shows the problem, how I worked, the decisions I made and what was delivered.
+              My own products, client work and in-house work. Each case study shows the problem, the decisions I made and what shipped.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Freelance */}
+      {/* Own products */}
       <section className="pb-24 pt-8 md:pb-32">
+        <div className="wrap">
+          <SectionHead eyebrow="Own products" heading={<>Built and run <span className="text-primary">by me</span></>} aside="Products I designed, built and launched myself, or as a co-founder. The best proof that I can take something from idea to live." />
+          <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-24">
+            {own.map((p) => <ProjectCard key={p.slug} p={p} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* Freelance */}
+      <section className="section-y border-t">
         <div className="wrap">
           <div className="flex flex-col gap-6 border-b pb-5 md:flex-row md:items-end md:justify-between">
             <div>
@@ -44,7 +57,7 @@ export default function Work() {
               <h2 className="mt-4 text-3xl font-light tracking-tight">Client and studio projects <span className="text-muted-foreground">· {freelance.length}</span></h2>
             </div>
             <div className="flex flex-wrap gap-x-7 gap-y-3" role="tablist" aria-label="Filter projects">
-              {filters.map((x) => (
+              {shownFilters.map((x) => (
                 <button
                   key={x}
                   role="tab"
@@ -63,15 +76,27 @@ export default function Work() {
         </div>
       </section>
 
-      {/* Own products */}
-      <section className="section-y border-t">
-        <div className="wrap">
-          <SectionHead eyebrow="Own products" heading={<>Built and run <span className="text-primary">by me</span></>} aside="Products I designed, built and launched, on my own or as a co-founder." />
-          <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-4 lg:gap-x-14 lg:gap-y-24">
-            {own.map((p) => <ProjectCard key={p.slug} p={p} />)}
+      {/* More projects: written up, no screens on the site */}
+      {more.length > 0 && (
+        <section className="section-y border-t">
+          <div className="wrap">
+            <SectionHead eyebrow="More projects" heading={<>Earlier and <span className="text-primary">smaller work</span></>} aside="Shorter projects and concepts, written up without screens. Ask on a call and I can walk you through any of them." />
+            <ul className="mt-16 grid border-t sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((p) => (
+                <li key={p.slug} className="border-b">
+                  <Link to={`/work/${p.slug}`} className="group flex items-baseline justify-between gap-6 py-5 pr-4">
+                    <span>
+                      <span className="block text-body-lg group-hover:text-primary">{p.title}</span>
+                      <span className="block text-small text-muted-foreground">{p.short}</span>
+                    </span>
+                    <span className="eyebrow shrink-0 text-[0.625rem]">{p.category}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* In-house */}
       <section className="section-y border-t bg-[hsl(225_20%_98.5%)]">

@@ -5,7 +5,7 @@ import { projects } from "./data/projects";
 import { images } from "./data/images";
 import { posts, postPath, heroStill, wordCount, trackLabel } from "./data/blog";
 
-const BUILD_DATE = "2026-11-11";
+const BUILD_DATE = "2026-11-22";
 
 /**
  * Search metadata for every route: titles, descriptions, canonical URLs, social images and structured data.
@@ -17,7 +17,7 @@ export { NAME, ORIGIN };
 
 export type Meta = { path: string; title: string; description: string; image: string; jsonLd: object[]; priority: number; images?: string[] };
 
-const UPDATED = "2026-11-04";
+const UPDATED = "2026-11-22";
 /** Where clients come from: used for areaServed so local and AI search can match "near me" and country queries. */
 const AREAS = ["United States", "United Kingdom", "European Union", "Hong Kong", "India", "Worldwide (remote)"].map((name) => ({ "@type": "Place", name }));
 
@@ -54,7 +54,7 @@ const person = {
     { "@type": "Occupation", name: "Software engineer", occupationLocation: AREAS },
     { "@type": "Occupation", name: "AI training data project lead", occupationLocation: AREAS },
   ],
-  knowsAbout: ["Product design", "UX design", "UI design", "AI product design", "Conversational AI", "SaaS dashboards", "Design systems", "MVP development", "React", "Next.js", "Node.js", "Python", "Go", "AI training data", "RLHF", "LLM evaluation", "SWE-bench", "Terminal-Bench", "PaperBench"],
+  knowsAbout: ["Product design", "UX design", "UI design", "AI product design", "Conversational AI", "Fintech app design", "Supabase", "SaaS dashboards", "Design systems", "MVP development", "React", "Next.js", "Node.js", "Python", "Go", "AI training data", "RLHF", "LLM evaluation", "SWE-bench", "Terminal-Bench", "PaperBench"],
   knowsLanguage: ["English", "Hindi"],
   sameAs: [contact.linkedin, contact.x, contact.github, contact.fynolabs],
 };

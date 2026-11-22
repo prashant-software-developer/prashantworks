@@ -6,7 +6,7 @@ import { Shot } from "./Shot";
 
 export const kindLabel = (p: Project) => (p.kind === "inhouse" ? `In-house · ${p.title}` : p.kind === "own" ? "Own product" : "Freelance project");
 
-/** Cards use the cover only when it is close to the 4:3 frame; otherwise the illustration. */
+/** Covers close to the 4:3 frame fill it; other real screens sit framed on the grey panel. Only projects without a screen get the illustration. */
 const fitsFrame = (id: string) => {
   const m = images[id];
   return !!m && Math.abs(m.w / m.h / (4 / 3) - 1) <= 0.05;
@@ -16,7 +16,7 @@ const fitsFrame = (id: string) => {
 export function ProjectCard({ p, image }: { p: Project; image?: string }) {
   return (
     <Link to={`/work/${p.slug}`} className="group flex h-full flex-col">
-      {image ? <Shot id={image} framed alt={`${p.title}: ${p.short}`} sizes="(min-width: 768px) 45vw, 90vw" /> : p.cover && fitsFrame(p.cover) ? <Shot id={p.cover} alt={`${p.title}: ${p.short}`} sizes="(min-width: 768px) 45vw, 90vw" /> : <CoverArt icon={p.icon} slug={p.slug} />}
+      {image ? <Shot id={image} framed alt={`${p.title}: ${p.short}`} sizes="(min-width: 768px) 45vw, 90vw" /> : p.cover ? <Shot id={p.cover} framed={!fitsFrame(p.cover)} alt={`${p.title}: ${p.short}`} sizes="(min-width: 768px) 45vw, 90vw" /> : <CoverArt icon={p.icon} slug={p.slug} />}
       <div className="mt-5 flex flex-1 items-start justify-between gap-8 border-b pb-6 md:mt-8 md:pb-8">
         <div>
           <p className="eyebrow text-[0.625rem] md:text-eyebrow">{kindLabel(p)} · {p.category}</p>

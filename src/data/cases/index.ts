@@ -6,5 +6,6 @@ import { content as b4 } from "./b4";
 import { content as b5 } from "./b5";
 import { content as inhouse } from "./inhouse";
 import { content as ventures } from "./ventures";
+import { content as strongroom } from "./strongroom";
 
-export const caseContent: Record<string, CaseContent> = { ...inhouse, ...ventures, ...b1, ...b2, ...b3, ...b4, ...b5 };
+export const caseContent: Record<string, CaseContent> = { ...inhouse, ...ventures, ...strongroom, ...b1, ...b2, ...b3, ...b4, ...b5 };

@@ -34,7 +34,7 @@ const doors = [
     art: ProductArt,
     who: "Founders & product teams",
     title: "Ship your MVP or AI feature",
-    body: "Designed and coded by one person, at a fixed price. Start with a free one-page teardown of your product or idea.",
+    body: "Designed and coded by one person at a fixed price, so nothing gets lost between a designer and a developer. Start with a free one-page teardown of your product or idea.",
     price: "Fixed-price sprints from $2,000",
     topic: "product",
     cta: "Get a free teardown",
@@ -53,10 +53,10 @@ const doors = [
 ];
 
 const proof = [
-  { value: "90%", label: "AI task acceptance" },
-  { value: "4.89/5", label: "Average quality rating" },
   { value: "22+", label: "Products shipped" },
   { value: "98%", label: "On-time delivery" },
+  { value: "3+ yrs", label: "Designing and building" },
+  { value: "4.89/5", label: "Average quality rating" },
 ];
 const statCell = [
   "border-b pr-6 lg:border-b-0 lg:border-r lg:pr-10",
@@ -81,14 +81,14 @@ const prices = [
 
 
 export default function Home() {
-  useTitle("", "I design, build and train AI products end to end: fixed-price MVP sprints for founders and benchmark-grade AI data for labs. Start with a free review.");
+  useTitle("", "Product engineer who designs and builds AI products end to end: fixed-price MVP sprints for founders and benchmark-grade AI data for labs. Start with a free review.");
   // The four strongest projects, all with real product shots.
   // Same kind of image on every card: a plain app screen, framed on the grey panel.
   const picks = [
-    { slug: "ringover", image: "98cce517ef" },
+    { slug: "strongroom", image: "strongroom/02" },
     { slug: "agentic-soc-platform", image: "soc/03" },
+    { slug: "ringover", image: "98cce517ef" },
     { slug: "ai-governance-console", image: "b79b757600" },
-    { slug: "qriosx", image: "14ea830a66" },
   ].flatMap(({ slug, image }) => {
     const p = projects.find((x) => x.slug === slug);
     return p ? [{ p, image }] : [];
@@ -108,18 +108,22 @@ export default function Home() {
               Booking December projects
             </p>
             <h1 className="display mt-8">
-              Ship your AI product <span className="text-primary">faster.</span>
+              I design and build AI products, <span className="text-primary">end to end.</span>
             </h1>
             <p className="mt-8 max-w-lg text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
-              I design, build and train AI products end to end: fixed-price MVPs for founders, benchmark-grade data for AI labs. One accountable partner instead of a designer, a developer and a data vendor.
+              Product engineer and founder of FynoLabs. I take founders from idea to a live product: the UX, the interface and the code, at a fixed price. One person accountable from the first sketch to launch day.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BookButton label="Get a free review" />
               <Link to="/work" className="text-link text-muted-foreground hover:text-foreground">
-                See 57 case studies
+                See the work
               </Link>
             </div>
             <Reassure className="mt-4" />
+            <Link to="/work/strongroom" className="group mt-10 flex max-w-lg items-center gap-4 border-t pt-6 text-small">
+              <span className="eyebrow shrink-0 text-primary">Just shipped</span>
+              <span className="text-muted-foreground group-hover:text-foreground">Strongroom, my finance app for India: web, iPhone and Android, designed and built by me.</span>
+            </Link>
           </div>
           <div className="lg:col-span-6">
             <HeroArt className="mx-auto w-full max-w-[560px]" />
@@ -188,7 +192,7 @@ export default function Home() {
       {/* 5. Work */}
       <section className="section-y">
         <div className="wrap">
-          <SectionHead eyebrow="Selected work" heading={<>Products I've <span className="text-primary">shipped</span></>} aside={`Security, AI governance, coaching and booking platforms. ${projects.length} case studies in total.`} />
+          <SectionHead eyebrow="Selected work" heading={<>Products I've <span className="text-primary">shipped</span></>} aside="A finance app I built myself, AI agents for security teams, conversational AI for sales and an AI governance console." />
           <div className="mt-20 grid gap-x-12 gap-y-20 lg:gap-x-20 lg:gap-y-28 md:mt-28 lg:mt-32 md:grid-cols-2">
             {picks.map(({ p, image }) => <ProjectCard key={p.slug} p={p} image={image} />)}
           </div>

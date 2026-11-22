@@ -132,6 +132,7 @@ export const experience = [
 ];
 
 export const ownProjects = [
+  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", text: "A finance app for India with a 3D vault interface, voice entry and statement import, on web, iPhone and Android." },
   { name: "AlloBlue", url: "https://alloblue.com/", text: "Co-founder. A business phone line for small US teams, with Eva, an AI receptionist for missed calls." },
   { name: "QriosX", url: "https://www.qriosx.com/", text: "AI coaching with grit-based challenges, journaling and learning dashboards." },
   { name: "LinkSaver", url: "https://www.linksaver.in/", text: "Resource manager in React and Go, with a Chrome extension." },
@@ -140,11 +141,11 @@ export const ownProjects = [
 ];
 
 export const skills = [
+  { title: "Product design", items: ["Figma design systems", "UX for AI products", "Research", "Wireframes", "Prototypes", "Motion"] },
+  { title: "Engineering", items: ["TypeScript", "React", "Next.js", "Node.js", "Python", "Go", "Supabase", "AWS", "Docker"] },
+  { title: "AI evaluation", items: ["Terminal-Bench", "SWE-bench", "PaperBench", "Coding-agent tasks", "Deterministic tests", "RLHF"] },
   { title: "Program leadership", items: ["Project scoping", "Rubric & acceptance criteria", "Pilot-to-scale delivery", "Throughput tracking", "Hiring & vetting"] },
   { title: "Quality operations", items: ["Scored trials", "Peer review", "Calibration", "Final sign-off", "Failure analysis"] },
-  { title: "AI evaluation", items: ["Terminal-Bench", "SWE-bench", "PaperBench", "Coding-agent tasks", "Deterministic tests", "RLHF"] },
-  { title: "Engineering", items: ["Python", "TypeScript", "Go", "Docker", "React", "Next.js", "Node.js", "AWS"] },
-  { title: "Product design", items: ["Figma design systems", "Research", "Wireframes", "Prototypes", "UX for AI products"] },
 ];
 
 export const audiences = [
