@@ -4,7 +4,7 @@ import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout
 import { Glyph } from "../components/Glyphs";
 import { useTitle } from "../components/useTitle";
 import type { IconKey } from "../data/cases/types";
-import { contact, faqs, offers } from "../data/site";
+import { contact, faqs, offers, forWho } from "../data/site";
 import { projects } from "../data/projects";
 import { Img } from "../components/Shot";
 import { ProjectCard } from "../components/ProjectCard";
@@ -91,12 +91,12 @@ function HeroShowcase() {
 export default function Home() {
   useTitle("", "I turn AI prototypes into products people trust: fixed-price AI reliability audits, prototype-to-production builds and AI feature sprints. Start with a free teardown.");
   // The four strongest projects, all with real product shots.
-  // Same kind of image on every card: a plain app screen, framed on the grey panel.
+  // A plain app screen on every card, framed on the grey panel: the two dark screens share the top row.
   const picks = [
     { slug: "strongroom", image: "strongroom/02" },
-    { slug: "agentic-soc-platform", image: "soc/03" },
-    { slug: "ringover", image: "98cce517ef" },
-    { slug: "ai-governance-console", image: "b79b757600" },
+    { slug: "agentic-soc-platform", image: "soc/02" },
+    { slug: "ai-governance-console", image: "86f21f6255" },
+    { slug: "qriosx", image: "e71c65c0cb" },
   ].flatMap(({ slug, image }) => {
     const p = projects.find((x) => x.slug === slug);
     return p ? [{ p, image }] : [];
@@ -178,8 +178,8 @@ export default function Home() {
                   <div className="flex flex-1 flex-col p-8 md:p-10">
                     <p className="eyebrow">{o.name}</p>
                     <h3 className="mt-5 text-2xl font-light tracking-tight">{o.title}</h3>
-                    <p className="mt-2 text-small text-muted-foreground">For {o.who.charAt(0).toLowerCase() + o.who.slice(1)}</p>
-                    <p className="mt-5 flex-1 text-muted-foreground">{o.text}</p>
+                    <p className="mt-2 text-small text-muted-foreground">{forWho(o.who)}</p>
+                    <p className="mt-5 flex-1 text-muted-foreground">{o.short}</p>
                     <p className="mt-8 border-t pt-6">
                       <span className="text-3xl font-light tracking-tight">{o.price}</span>{" "}
                       <span className="text-small text-muted-foreground">{o.unit}</span>
@@ -216,7 +216,7 @@ export default function Home() {
       {/* 6. Work */}
       <section className="section-y">
         <div className="wrap">
-          <SectionHead eyebrow="Selected work" heading={<>Products I've <span className="text-primary">shipped</span></>} aside="A finance app I built myself, AI agents for security teams, conversational AI for sales and an AI governance console." />
+          <SectionHead eyebrow="Selected work" heading={<>Products I've <span className="text-primary">shipped</span></>} aside="A finance app I built myself, AI agents for security teams, an AI governance console and an AI career coach." />
           <div className="mt-20 grid gap-x-12 gap-y-20 lg:gap-x-20 lg:gap-y-28 md:mt-28 lg:mt-32 md:grid-cols-2">
             {picks.map(({ p, image }) => <ProjectCard key={p.slug} p={p} image={image} />)}
           </div>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Blueprint, ChatArt, ReviewArt, StackArt, IllustratedSteps } from "../components/Art";
 import { Closing, SectionHead } from "../components/Layout";
 import { useTitle } from "../components/useTitle";
-import { contact, offers, process } from "../data/site";
+import { contact, offers, process, forWho } from "../data/site";
 
 const ART = { review: ReviewArt, stack: StackArt, chat: ChatArt };
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -73,7 +73,7 @@ export default function Services() {
                 <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
                   <p className="eyebrow">{pad2(i + 1)} · {o.name}</p>
                   <h2 className="mt-5 text-3xl font-light tracking-tight md:text-4xl">{o.title}</h2>
-                  <p className="mt-3 text-small text-muted-foreground">For {o.who.charAt(0).toLowerCase() + o.who.slice(1)}</p>
+                  <p className="mt-3 text-small text-muted-foreground">{forWho(o.who)}</p>
                   <p className="mt-6 max-w-xl text-muted-foreground lg:text-body-lg">{o.text}</p>
                   <p className="eyebrow mt-10">What you get</p>
                   <ul className="mt-5 space-y-4 border-t pt-6">

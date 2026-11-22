@@ -33,6 +33,7 @@ export const offers = [
     name: "AI reliability audit",
     who: "Teams with an AI feature in beta or live",
     title: "Find out where your AI feature breaks",
+    short: "Real cases, edge cases and wrong answers, tested like a frontier lab tests a model. You get a ranked fix list.",
     text: "I test your AI feature the way a frontier lab tests a model: real cases from your product, the edge cases users will hit, and how the interface handles a wrong answer. You get a ranked fix list.",
     price: "$1,500",
     unit: "fixed · 1 week",
@@ -45,6 +46,7 @@ export const offers = [
     name: "Prototype to production",
     who: "Founders with a Lovable, Bolt, Cursor or no-code MVP",
     title: "Turn your prototype into a real product",
+    short: "Keep what works, fix what will break with real users: security, data, payments and speed.",
     text: "Your prototype proved the idea. I keep what works and fix what will break with real users: security, data, payments, speed and the rough edges of the interface, with tests so it stays fixed.",
     price: "from $8,000",
     unit: "fixed · 3–5 weeks",
@@ -58,6 +60,7 @@ export const offers = [
     name: "AI feature sprint",
     who: "SaaS teams adding their first or next AI feature",
     title: "Ship one AI feature your users trust",
+    short: "One feature, one user job, designed for wrong answers and tested with evals before launch.",
     text: "One AI feature, scoped around one user job, designed for the moments it is wrong, built into your product and tested with evals before it reaches users.",
     price: "from $6,000",
     unit: "fixed · 2–4 weeks",
@@ -65,6 +68,9 @@ export const offers = [
     cta: "Book a feature call",
   },
 ] as const;
+
+/* "For teams with…", keeping acronyms such as SaaS intact. */
+export const forWho = (who: string) => "For " + (/^[A-Z][a-z]+(\s|$)/.test(who) ? who.charAt(0).toLowerCase() + who.slice(1) : who);
 
 /* Older names kept for structured data (seo.ts). */
 export const services = offers.map((o) => ({ title: o.name, text: o.text, items: [...o.items] }));
