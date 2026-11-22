@@ -91,7 +91,7 @@ export default function Work() {
               heading={<>{more.length} more projects, <span className="text-primary">in brief.</span></>}
               aside="Earlier and smaller work, written up without screens. Pick one and ask me about it on a call: I can walk you through the thinking."
             />
-            <div role="tablist" aria-label="Filter the archive" className="mt-14 flex flex-wrap gap-2">
+            <div role="tablist" aria-label="Filter the archive" className="mt-16 flex flex-wrap gap-2">
               {archiveCats.map((c) => {
                 const n = c === "All" ? more.length : more.filter((p) => p.category === c).length;
                 const on = af === c;
@@ -103,29 +103,24 @@ export default function Work() {
                 );
               })}
             </div>
-            <ul className="mt-10 grid grid-cols-2 gap-px border bg-border md:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-12 grid gap-x-14 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
               {archive.map((p, i) => (
-                <li key={p.slug} className={`bg-background ${!open && i >= ARCHIVE_FIRST ? "hidden" : ""}`}>
-                  <Link to={`/work/${p.slug}`} className="group relative flex h-full flex-col p-5 transition-colors hover:bg-[hsl(225_20%_98%)] md:p-6">
-                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
-                    <div className="flex items-start justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center border border-primary/25 bg-[hsl(225_20%_97%)] transition-colors duration-300 group-hover:border-primary group-hover:bg-background">
-                        <Glyph icon={p.icon} className="h-5 w-5 text-primary" />
+                <li key={p.slug} className={!open && i >= ARCHIVE_FIRST ? "hidden" : ""}>
+                  <Link to={`/work/${p.slug}`} className="group flex gap-4 border-t py-7">
+                    <Glyph icon={p.icon} className="mt-1 h-5 w-5 shrink-0 text-primary/70 transition-colors group-hover:text-primary" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-4">
+                        <span className="text-body-lg leading-snug transition-colors group-hover:text-primary">{p.title}</span>
+                        <span aria-hidden="true" className="-translate-x-2 text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">&rarr;</span>
                       </span>
-                      <span className="font-mono text-[0.65rem] tracking-wider text-muted-foreground/60">{String(i + 1).padStart(2, "0")}</span>
-                    </div>
-                    <h3 className="mt-6 text-base leading-snug group-hover:text-primary md:text-lg">{p.title}</h3>
-                    <p className="mt-1.5 text-small text-muted-foreground">{p.short}</p>
-                    <p className="eyebrow mt-auto flex items-center justify-between pt-6 text-[0.6rem]">
-                      {p.category}
-                      <span aria-hidden="true" className="text-sm text-muted-foreground/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-                    </p>
+                      <span className="mt-1.5 block text-small text-muted-foreground">{p.short}</span>
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
             {archive.length > ARCHIVE_FIRST && (
-              <div className="mt-10 flex justify-center">
+              <div className="mt-14 flex justify-center">
                 <button onClick={() => setOpen((v) => !v)} className="btn-ghost">
                   {open ? "Show fewer" : `Show all ${archive.length} projects`}
                 </button>
