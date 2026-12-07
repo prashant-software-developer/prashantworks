@@ -1,6 +1,8 @@
 # prashantworks.com
 
-Personal portfolio of Prashant Kumar Singh. Moved off Figma Sites (Oct 2026).
+Personal portfolio of Prashant Kumar Singh: case studies, services and booking. Moved off Figma Sites (Oct 2026).
+
+**Status:** Live at [prashantworks.com](https://prashantworks.com) · **Stack:** React, TypeScript, Vite, Tailwind CSS, pre-rendered HTML, Vercel
 
 - **Stack:** Vite + React + TypeScript + Tailwind (same as the FynoLabs site).
 - **Look:** FynoLabs theme (white, electric blue `hsl(222 90% 54%)`, thin borders, uppercase tracked nav, arrow rows, line drawings).
@@ -74,3 +76,7 @@ npm run build      # app + pre-rendered pages in dist/
 - One project count (22+); "Collaborat" typo gone; short page titles.
 - The homepage was set to `noindex` on Figma. It's now indexable, with a sitemap and robots.txt.
 - Removed the AI-lab logo wall and named-client mentions on the AI Training page. It now says "frontier AI labs" instead.
+
+---
+
+<sub>Built by [Prashant Kumar Singh](https://prashantworks.com) · [GitHub](https://github.com/prashant-software-developer) · [LinkedIn](https://www.linkedin.com/in/prashant-product-engineer)</sub>
