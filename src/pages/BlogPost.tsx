@@ -3,7 +3,7 @@ import { Closing } from "../components/Layout";
 import { Inline } from "../components/Inline";
 import { useTitle } from "../components/useTitle";
 import NotFound from "./NotFound";
-import { heroGif, heroStill, planLabel, postBySlug, postPath, readingTime, sortedPosts, trackLabel, type Block } from "../data/blog";
+import { heroGif, heroStill, postBySlug, postPath, readingTime, sortedPosts, trackLabel, type Block } from "../data/blog";
 
 const fmt = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -90,7 +90,7 @@ export default function BlogPost() {
         <div className="wrap">
           <div className="mx-auto max-w-[840px]">
             <nav aria-label="Breadcrumb" className="text-eyebrow uppercase text-muted-foreground">
-              <Link to="/blog" className="hover:text-foreground">Blog</Link> <span aria-hidden="true">/</span> {planLabel(p)}
+              <Link to="/blog" className="inline-flex min-h-11 items-center hover:text-foreground">Blog</Link> <span aria-hidden="true">/</span> {trackLabel[p.track]}
             </nav>
 
             {/* Illustration first */}
@@ -107,8 +107,7 @@ export default function BlogPost() {
             </figure>
 
             <header className="mt-12">
-              <p className="eyebrow">{trackLabel[p.track]}</p>
-              <h1 className="mt-6 text-section md:text-[2.75rem] md:leading-[1.1]">{p.title}</h1>
+              <h1 className="text-section md:text-[2.75rem] md:leading-[1.1]">{p.title}</h1>
               <p className="mt-6 max-w-[720px] text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">{p.standfirst}</p>
               <p className="mt-6 text-small text-muted-foreground">
                 Prashant Kumar Singh · <time dateTime={p.date}>{fmt(p.date)}</time> · {readingTime(p)} min read
@@ -203,10 +202,10 @@ export default function BlogPost() {
 
       <Closing
         eyebrow="Free first step"
-        heading={<>{p.cta.label}.<br /><span className="text-primary">No call needed, no commitment.</span></>}
+        heading={<>{p.cta.label}.<br /><span className="text-primary">{p.track === "Both" ? "Free, and no commitment." : "No call needed, no commitment."}</span></>}
         body={p.track === "Founders" ? "Send your product or idea. You get one page: what to fix, what to cut, what I'd build first." : p.track === "AI labs" ? "Send one task, rubric or test suite. NDA on request, or a sanitised sample. Written review within 48 hours." : "Founders get a one-page teardown. AI labs get a written review of one task within 48 hours."}
         topic={p.cta.topic}
-        label={p.track === "Founders" ? "Send your product for a teardown" : p.track === "AI labs" ? "Send a task for review" : "Book a free 30-min call"}
+        send={p.track === "Founders" ? { label: "Send your product for a teardown", subject: "Free teardown" } : p.track === "AI labs" ? { label: "Send a task for review", subject: "Free 48-hour task review" } : undefined}
         note={p.track === "AI labs" ? "Free · Written review in 48 hours · No commitment" : "Free · One page back · No commitment"}
       />
     </>

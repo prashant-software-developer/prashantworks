@@ -1,7 +1,7 @@
 import type { CaseContent } from "./types";
 
 /**
- * In-house work: Prashant's employment at Ringover and Wispel. Shown separately from freelance work.
+ * In-house work at Ringover, plus the Wispel project (shown with client and studio projects, not as in-house).
  * Written from the shipped screens and his resume. No internal data, metrics or research quotes.
  */
 export const content: Record<string, CaseContent> = {
@@ -215,7 +215,7 @@ export const content: Record<string, CaseContent> = {
   wispel: {
     tagline: "Building a sales engagement platform with the founders, from first sketch to production",
     summary:
-      "At Wispel I was an early engineer and designer working directly with the founders on a sales engagement platform. I shaped the product through research and rapid prototypes, designed the interface and marketing visuals, and built much of it: real-time calling, messaging and email on the front-end, and the services behind it. In November 2026 I came back as a partner, building and growing Wispel with the founders.",
+      "At Wispel I was an early engineer and designer working directly with the founders on a sales engagement platform. I shaped the product through research and rapid prototypes, designed the interface and marketing visuals, and built much of it: real-time calling, messaging and email on the front-end, and the services behind it.",
     seo: {
       title: "Wispel: sales engagement platform",
       description:
@@ -310,6 +310,7 @@ export const content: Record<string, CaseContent> = {
           "I designed the call, inbox and contact screens together, because a call always starts from a person and ends in a log. Treating them as one flow kept the states consistent.",
           "Building the front-end myself meant designs were tested against real SDK events early, which caught edge cases like dropped calls and delayed SMS receipts before they reached users.",
         ],
+        images: ["wispel/01", "wispel/02"],
       },
       {
         title: "Design system",

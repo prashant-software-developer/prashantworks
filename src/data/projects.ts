@@ -3,8 +3,8 @@ import type { Project } from "./cases/types";
 /**
  * Every project on the site, one row each. Content for each case page lives in src/data/cases/*.ts (keyed by slug).
  * Client names are anonymised; names kept are Prashant's own products, Figma Community files, names he already
- * published on the old site, and his two employers (Ringover and Wispel, shown as in-house work, not as clients). Since Nov 2026 he is a partner at Wispel
- * and co-founder of AlloBlue (shown as an own product).
+ * published on the old site, and his employer (Ringover, shown as in-house work, not as a client).
+ * AlloBlue and Wispel appear only as projects, never next to Ringover in the experience timeline.
  */
 
 const ringoverScreens = [
@@ -16,11 +16,11 @@ const ringoverScreens = [
 export const projects: Project[] = [
   /* ---------- In-house (employment, not client work) ---------- */
   { slug: "ringover", title: "Ringover", short: "Conversational AI for sales teams", kind: "inhouse", category: "AI products", role: "Product engineer (in-house)", scope: ["Product thinking", "UX research", "Interaction design", "UI design", "Design system", "Front-end"], platforms: ["Web", "iOS", "Android", "Browser extension"], icon: "voice", cover: "98cce517ef", screens: ringoverScreens, featured: true },
-  { slug: "wispel", title: "Wispel", short: "AI parallel dialer for sales teams", kind: "inhouse", category: "SaaS", role: "Software developer & product designer (in-house); partner since Nov 2026", scope: ["Product vision", "UI design", "Design system", "Front-end", "Back-end", "Marketing visuals"], platforms: ["Web", "Chrome extension"], icon: "phone", cover: "d70b058239", screens: ["d70b058239"] },
+  { slug: "wispel", title: "Wispel", short: "AI parallel dialer for sales teams", kind: "freelance", typeLabel: "Product & engineering", category: "SaaS", role: "Product design & engineering", scope: ["Product vision", "UI design", "Design system", "Front-end", "Back-end", "Marketing visuals"], platforms: ["Web", "Chrome extension"], icon: "phone", cover: "wispel/01", screens: ["wispel/01", "wispel/02", "d70b058239"] },
 
   /* ---------- Freelance & studio ---------- */
   { slug: "agentic-soc-platform", title: "Agentic SOC Platform", short: "AI agents for security operations", kind: "freelance", category: "AI products", role: "Product design", scope: ["Product strategy", "UX", "UI design", "Data visualisation", "Design system"], platforms: ["Web"], icon: "shield", cover: "923bbdccf8", screens: ["soc/02", "soc/03", "soc/04", "soc/05", "soc/06", "soc/07", "soc/08", "soc/09", "soc/10", "soc/11", "soc/12", "soc/14"], status: "Ongoing", featured: true, legacy: ["soc-intelligence"] },
-  { slug: "ai-governance-console", title: "AI Governance Console", short: "Oversight of employee AI use", kind: "freelance", category: "AI products", role: "Product design", scope: ["UX", "UI design", "Dashboards", "Design system"], platforms: ["Web"], icon: "lock", cover: "b79b757600", screens: ["03e0739881", "86f21f6255", "8d49bbd35d", "adf275f68e", "e2b743c3a2", "0bd906cedd", "c0154ee7d5", "e2f3adf00f", "5963b73c14", "3e0205aa76", "056e7855b2", "0afb6cb395", "4ffaf5b25b", "8cad804e35", "29e4a72af3", "4c9b21fdb1", "84eab9c945", "653d9b9741", "472e7317b4", "14a046e14a"], featured: true, legacy: ["vyuu-ai"] },
+  { slug: "ai-governance-console", title: "Vyuu", short: "AI governance console for employee AI use", kind: "freelance", category: "AI products", role: "Product design", scope: ["UX", "UI design", "Dashboards", "Design system"], platforms: ["Web"], icon: "lock", cover: "b79b757600", screens: ["03e0739881", "86f21f6255", "8d49bbd35d", "adf275f68e", "e2b743c3a2", "0bd906cedd", "c0154ee7d5", "e2f3adf00f", "5963b73c14", "3e0205aa76", "056e7855b2", "0afb6cb395", "4ffaf5b25b", "8cad804e35", "29e4a72af3", "4c9b21fdb1", "84eab9c945", "653d9b9741", "472e7317b4", "14a046e14a"], featured: true, legacy: ["vyuu-ai"] },
   { slug: "car-repair-booking-platform", title: "Car Repair Booking Platform", short: "Website and bookings admin", kind: "freelance", category: "Websites", role: "Product design", scope: ["Website UX", "UI design", "Admin dashboard", "Email templates"], platforms: ["Web"], icon: "car", cover: "car-repair/11", screens: ["car-repair/02", "car-repair/04", "car-repair/05", "car-repair/06", "car-repair/07", "car-repair/08", "car-repair/09", "car-repair/11", "car-repair/12", "car-repair/13"], featured: true },
   { slug: "ai-calls", title: "AI Calls", short: "Voice AI agent for calls", kind: "freelance", category: "AI products", role: "Design + development", scope: ["UX", "UI design", "Front-end", "Integrations"], platforms: ["Web"], icon: "voice", cover: "9f7513e0f4", screens: ["849e2df822", "f1aa2074e1", "7efa0cbaba", "9d33f3b05c", "4d23386204", "2dc72d5092"], legacy: ["ai-calls"] },
   { slug: "briefly", title: "Briefly", short: "AI meeting intelligence", kind: "freelance", category: "AI products", role: "Design + development", scope: ["UX", "UI design", "Front-end"], platforms: ["Web"], icon: "video", cover: "10689e8e3b", screens: ["10689e8e3b"] },
@@ -35,7 +35,7 @@ export const projects: Project[] = [
   { slug: "hr-talk", title: "HR Talk", short: "Confidential chat with HR", kind: "freelance", category: "SaaS", role: "Product design", scope: ["UX", "UI design"], platforms: ["Web"], icon: "chat", cover: "5fdf04a81d", screens: ["5fdf04a81d"] },
   { slug: "video-to-blog", title: "Video to Blog", short: "Transcribe, summarise, publish", kind: "freelance", category: "AI products", role: "Design + development", scope: ["UX", "UI design", "Front-end", "LLM pipeline"], platforms: ["Web"], icon: "video", cover: "9511c28f76", screens: ["9511c28f76"] },
   { slug: "careloop", title: "CareLoop", short: "UI kit for eldercare apps", kind: "freelance", category: "Mobile apps", role: "Product design", scope: ["UI kit", "Mobile UI", "Accessibility"], platforms: ["iOS", "Android"], icon: "heart", cover: "192701f1a2", screens: ["192701f1a2"] },
-  { slug: "smart-calendar", title: "Smart Calendar", short: "AI planning that learns you", kind: "freelance", category: "AI products", role: "Design + development", scope: ["UX", "UI design", "Front-end"], platforms: ["Web"], icon: "calendar", cover: "41a7fd7adc", screens: ["41a7fd7adc"] },
+  { slug: "smart-calendar", title: "Smart Calendar", short: "AI planning that learns you", kind: "freelance", category: "AI products", role: "Design + development", scope: ["UX", "UI design", "Front-end"], platforms: ["Web"], icon: "calendar", cover: "41a7fd7adc", screens: ["41a7fd7adc", "smart-calendar/01", "smart-calendar/02", "smart-calendar/03"] },
   { slug: "ai-cover-letter-generator", title: "AI Cover Letter Generator", short: "Tailored letters in seconds", kind: "freelance", category: "AI products", role: "Design + development", scope: ["UX", "UI design", "Front-end", "LLM prompts"], platforms: ["Web"], icon: "doc", cover: "bcd14b2df4", screens: ["bcd14b2df4"] },
   { slug: "safe-bump", title: "Safe Bump", short: "Pregnancy and new-mother app", kind: "freelance", category: "Mobile apps", role: "Product design", scope: ["UX", "UI design", "Mobile"], platforms: ["iOS", "Android"], icon: "baby", cover: "4208cde499", screens: ["4208cde499"] },
   { slug: "generative-ai-studio", title: "Generative AI Studio", short: "Create with AI, in one place", kind: "freelance", category: "AI products", role: "Product design", scope: ["UX", "UI design"], platforms: ["Web"], icon: "spark", screens: [] },
@@ -81,3 +81,12 @@ export const projects: Project[] = [
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
+
+/**
+ * Client projects without screens are listed in the archive only, with no case page:
+ * nothing is published as a full write-up until it has real screens and Prashant has checked the facts.
+ * To promote one, add its screens (and check its case text in src/data/cases/) and remove its redirect in vercel.json.
+ */
+export const hasPage = (p: Project) => !(p.kind === "freelance" && p.screens.length === 0);
+export const caseProjects = projects.filter(hasPage);
+export const archiveProjects = projects.filter((p) => !hasPage(p));

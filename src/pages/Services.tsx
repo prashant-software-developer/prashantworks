@@ -67,7 +67,7 @@ export default function Services() {
                   <p className="mt-8">
                     <span className="text-5xl font-light tracking-tight">{o.price}</span>
                   </p>
-                  <p className="mt-2 text-small text-muted-foreground">{o.unit}</p>
+                  <p className="mt-2 whitespace-nowrap text-small text-muted-foreground">{o.unit}</p>
                   <Link to={`/book?topic=${o.id}`} className={`mt-8 ${"featured" in o && o.featured ? "btn-primary" : "btn-ghost"}`}>{o.cta}</Link>
                 </div>
                 <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
@@ -89,7 +89,7 @@ export default function Services() {
             );
           })}
           <div className="grid gap-6 py-12 text-muted-foreground md:grid-cols-2 md:gap-x-20">
-            <p><span className="text-foreground">Starting from an idea?</span> A design sprint ($2,000, 5 days) gives you a clickable prototype and a scope any developer can quote from. An MVP sprint ($3,000, 3 weeks) designs, builds and deploys one flow. <Link to="/book?topic=product" className="text-foreground underline underline-offset-4 hover:text-primary">Book a call</Link>.</p>
+            <p><span className="text-foreground">Starting from an idea?</span> A design sprint ($2,000, 5 days) gives you a clickable prototype and a scope any developer can quote from. An MVP sprint ($3,000, 3 weeks) designs, builds and deploys one flow. <Link to="/book?topic=product" className="text-foreground underline underline-offset-4 hover:text-primary">Book a free call</Link>.</p>
             <p><span className="text-foreground">Ongoing help after launch?</span> Monthly support for fixes, features and AI tuning, agreed on a call. AI training programmes run through <a href={contact.fynolabs} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">FynoLabs</a>.</p>
           </div>
         </div>

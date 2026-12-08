@@ -2,12 +2,12 @@ export const img = (id: string) => `/img/${id}.webp`;
 
 export const contact = {
   name: "Prashant Kumar Singh",
-  email: "prashantkumarsingh.work@gmail.com",
+  email: "hello@fynolabs.si",
   phone: "+91 80093 96321",
   phoneHref: "tel:+918009396321",
   location: "Varanasi, India · Remote",
   call: "https://cal.com/prashantkumarsingh/free-product-discovery-call",
-  cv: "https://drive.google.com/file/d/1FkhbsixJt0e38InoJ-Jwux-1TYOxv-fk/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1tMUPRGc77TyzkYvkSLRWOqghnfycbE7Q/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/prashant-product-engineer/",
   x: "https://x.com/prashantworkss",
   github: "https://github.com/prashant-software-developer",
@@ -92,31 +92,6 @@ export const experience = [
     ],
   },
   {
-    role: "Co-founder",
-    company: "AlloBlue",
-    note: "Business phone line with an AI receptionist for small US teams",
-    url: "https://alloblue.com/",
-    period: "Nov 2026 – Present",
-    caseSlug: "alloblue",
-    points: [
-      "Co-founded AlloBlue: a US business number for small teams, with Eva, an AI receptionist that answers when nobody can and sends the team a summary of every call.",
-      "Work on the product end to end: setup in about five minutes with no hardware, a shared conversation hub, and AI summaries and transcripts for every call.",
-      "Eva answers only from what the business gives her and hands every other question to the team.",
-    ],
-  },
-  {
-    role: "Partner, product & engineering",
-    company: "Wispel",
-    note: "Parallel dialer for outbound sales teams · US & UK",
-    url: "https://wispel.app/",
-    period: "Nov 2026 – Present",
-    caseSlug: "wispel",
-    points: [
-      "Back at Wispel as a partner, building and growing the product with the founders.",
-      "Wispel dials five numbers at once and connects a rep only when a person answers, with machine and phone-menu detection, voicemail drops and number health scores.",
-    ],
-  },
-  {
     role: "AI Evaluation Contractor",
     company: "Expert data platforms",
     note: "Coding agents and web UI evaluation",
@@ -140,23 +115,10 @@ export const experience = [
       "Led product UX for onboarding, power dialers, call logs, analytics and in-call and post-call actions, then built them in code.",
     ],
   },
-  {
-    role: "Software Developer & Product Designer",
-    company: "Wispel",
-    note: "AI parallel dialer for B2B sales teams · Paris (Remote)",
-    url: "https://wispel.app/",
-    period: "Oct 2022 – Sep 2024",
-    points: [
-      "Early engineer on Wispel, a parallel dialer that connects outbound reps to live decision-makers, working directly with the founders from prototype to production.",
-      "Built real-time calling, messaging and email on the Vonage SDK with React and Redux.",
-      "Engineered Node.js, Express and MongoDB services on AWS, integrating Freshsales, GoHighLevel and Google APIs.",
-      "Turned user and market research into rapid Next.js prototypes that set feature priorities.",
-    ],
-  },
 ];
 
 export const ownProjects = [
-  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", text: "A finance app for India with a 3D vault interface, voice entry and statement import, on web, iPhone and Android." },
+  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", text: "A finance app for India with a 3D vault interface, voice entry and statement import. Live on the web, with iPhone and Android builds." },
   { name: "AlloBlue", url: "https://alloblue.com/", text: "Co-founder. A business phone line for small US teams, with Eva, an AI receptionist for missed calls." },
   { name: "QriosX", url: "https://www.qriosx.com/", text: "AI coaching with grit-based challenges, journaling and learning dashboards." },
   { name: "LinkSaver", url: "https://www.linksaver.in/", text: "Resource manager in React and Go, with a Chrome extension." },
@@ -180,8 +142,8 @@ export const audiences = [
 ];
 
 export const process = [
-  { when: "Day 1", title: "Free call or teardown", text: "Send a link or book 30 minutes. You get a one-page list of what to fix, keep or cut, free." },
-  { when: "Within a week", title: "Fixed scope and price", text: "Deliverables, dates and price agreed in writing before any work starts." },
+  { when: "Day 1", title: "Free call or teardown", text: "Book 30 minutes or send a link. Within 48 hours you get a one-page list of what to keep, fix and cut, yours either way." },
+  { when: "Within a week", title: "Fixed scope and price", text: "Deliverables, dates and price agreed in writing before any work starts. Nothing added silently." },
   { when: "Then", title: "Build, test, ship", text: "Working builds every few days, evals where AI is involved, and 30 days of support after launch." },
 ];
 

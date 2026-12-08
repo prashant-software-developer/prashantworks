@@ -2,15 +2,215 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/ringover", "destination": "/work/ringover", "permanent": true },
-    { "source": "/vyuu-ai", "destination": "/work/ai-governance-console", "permanent": true },
-    { "source": "/qrios-x", "destination": "/work/qriosx", "permanent": true },
-    { "source": "/ai-calls", "destination": "/work/ai-calls", "permanent": true },
-    { "source": "/soc-intelligence", "destination": "/work/agentic-soc-platform", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true }
+    {
+      "source": "/ringover",
+      "destination": "/work/ringover",
+      "permanent": true
+    },
+    {
+      "source": "/vyuu-ai",
+      "destination": "/work/ai-governance-console",
+      "permanent": true
+    },
+    {
+      "source": "/qrios-x",
+      "destination": "/work/qriosx",
+      "permanent": true
+    },
+    {
+      "source": "/ai-calls",
+      "destination": "/work/ai-calls",
+      "permanent": true
+    },
+    {
+      "source": "/soc-intelligence",
+      "destination": "/work/agentic-soc-platform",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/generative-ai-studio",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/ai-insights-platform",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/neurodivergent-ai-coaching",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/prompt-generator",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/promptspot",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/ai-resume-builder",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/automated-feedback-system",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/private-messaging-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/executive-search-website",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/getleads",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/callconnect",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/cold-email-outreach",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/tiksy",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/inventory-management-system",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/verification-portal",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/patient-care-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/school-erp",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/online-learning-platform",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/course-marketplace",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/education-landing-page",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/coding-bootcamp-landing",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/sih-2024",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/personal-finance-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/ecommerce-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/software-agency-website",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/social-gaming-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/restaurant-reservations-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/local-marketplace-app",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/travel-app-onboarding",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/crowdfunding-platform",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/coaching-landing-page",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/hero-section-explorations",
+      "destination": "/work",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

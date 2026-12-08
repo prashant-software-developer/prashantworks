@@ -1,7 +1,7 @@
 import { caseContent } from "./data/cases";
 import { contact, experience, faqs, pricing, services } from "./data/site";
 import { caseFaq } from "./data/cases/faq";
-import { projects } from "./data/projects";
+import { caseProjects as projects } from "./data/projects";
 import { images } from "./data/images";
 import { posts, livePosts, isLive, postPath, heroStill, wordCount, trackLabel } from "./data/blog";
 
@@ -36,7 +36,7 @@ const person = {
   name: NAME,
   givenName: "Prashant Kumar",
   familyName: "Singh",
-  jobTitle: "Freelance Product Designer & Developer; Founder of FynoLabs; Co-founder of AlloBlue",
+  jobTitle: "Product Engineer; Founder of FynoLabs",
   description: "Product engineer who turns AI prototypes into products people trust: AI reliability audits, prototype-to-production builds and AI feature sprints. Writes evaluation tasks for frontier AI labs through FynoLabs.",
   url: `${ORIGIN}/`,
   email: `mailto:${contact.email}`,
@@ -45,8 +45,7 @@ const person = {
   homeLocation: { "@type": "Place", name: "Varanasi, India" },
   worksFor: [
     { "@id": "https://fynolabs.si/#org" },
-    { "@type": "Organization", name: "AlloBlue", url: "https://alloblue.com/" },
-    { "@type": "Organization", name: "Wispel", url: "https://wispel.app/" },
+    { "@type": "Organization", name: "Ringover", url: "https://www.ringover.com/" },
   ],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Institute of Information Technology, Sonepat", url: "https://iiitsonepat.ac.in/" },
   hasOccupation: [

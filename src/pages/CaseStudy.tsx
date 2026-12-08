@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, Navigate } from "react-router-dom";
 import { DecisionSketch, sketchKind, type SketchKind, HeroScene, JourneyFlow, PersonaMark, seedOf } from "../components/CaseArt";
 import { GlyphTile } from "../components/Glyphs";
 import { Closing } from "../components/Layout";
@@ -8,7 +8,7 @@ import { imgSrc, Shot } from "../components/Shot";
 import { useTitle } from "../components/useTitle";
 import { caseContent } from "../data/cases";
 import type { CaseContent, Chapter, Decision, IconKey, Project } from "../data/cases/types";
-import { projectBySlug, projects } from "../data/projects";
+import { caseProjects as projects, hasPage, projectBySlug } from "../data/projects";
 import NotFound from "./NotFound";
 import { caseFaq } from "../data/cases/faq";
 import { kindLabel, ProjectCard } from "../components/ProjectCard";
@@ -157,6 +157,7 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
     return fromChapters.length ? fromChapters : p.screens;
   }, [p, c]);
   const [open, setOpen] = useState<number | null>(null);
+  if (p && !hasPage(p)) return <Navigate to="/work" replace />;
   if (!p || !c) return <NotFound />;
 
   const related = projects.filter((x) => x.slug !== p.slug && x.kind !== "inhouse" && x.category === p.category).sort((a, b) => (seedOf(a.slug + p.slug) % 97) - (seedOf(b.slug + p.slug) % 97)).slice(0, 3);
@@ -174,7 +175,7 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
       <section className="pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="wrap">
           <nav aria-label="Breadcrumb" className="eyebrow flex items-center gap-2">
-            <Link to="/work" className="inline-flex items-center gap-2 hover:text-foreground">Work</Link>
+            <Link to="/work" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground">Work</Link>
             <span>/</span>
             <span className="text-foreground">{p.title}</span>
           </nav>
@@ -203,7 +204,7 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
           <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:gap-x-10 lg:grid-cols-4">
             {[
               { k: "Role", v: p.role },
-              { k: "Type", v: p.kind === "inhouse" ? "In-house, full-time" : p.kind === "own" ? "My own product" : "Freelance" },
+              { k: "Type", v: p.typeLabel ?? (p.kind === "inhouse" ? "In-house, full-time" : p.kind === "own" ? "My own product" : "Freelance") },
               { k: "Platforms", v: p.platforms.join(", ") },
               { k: "Scope", v: p.scope.slice(0, 4).join(", ") },
             ].map((f) => (

@@ -1,13 +1,15 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Blueprint, ChatArt, IllustratedSteps, ReviewArt, StackArt } from "../components/Art";
 import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout";
 import { Glyph } from "../components/Glyphs";
 import { useTitle } from "../components/useTitle";
 import type { IconKey } from "../data/cases/types";
-import { contact, faqs, offers, forWho } from "../data/site";
-import { projects } from "../data/projects";
+import { contact, faqs, offers, forWho, process } from "../data/site";
+import { caseProjects, projects } from "../data/projects";
 import { Img } from "../components/Shot";
 import { ProjectCard } from "../components/ProjectCard";
+import { Testimonials } from "../components/Testimonials";
 
 /*
  * Page plan (Nov 2026 repositioning: AI prototypes into products people trust):
@@ -37,11 +39,6 @@ const why = [
 ];
 
 
-const after = [
-  { when: "Day 1", title: "Free 30-minute call", text: "Your product, your users and what is breaking. My honest view, even if it is \"don't build this yet\"." },
-  { when: "Within 48 hours", title: "Free teardown", text: "A one-page list of what to keep, fix and cut, yours to keep either way." },
-  { when: "Then", title: "Fixed price, in writing", text: "Scope, dates and price agreed before any work starts. Nothing added silently." },
-];
 
 const heroProof = [
   { value: "22+", label: "products shipped" },
@@ -50,7 +47,7 @@ const heroProof = [
 ];
 
 /* Real proof instead of abstract art: Strongroom, live, with the checks it shipped with (all from its own test notes). */
-const shipChecks = ["35 unit tests passing", "28 security checks", "Phone-first, from 320 px wide"];
+const shipChecks = ["62 unit tests passing", "28 security checks", "Phone-first, from 320 px wide"];
 
 function HeroShowcase() {
   return (
@@ -67,7 +64,7 @@ function HeroShowcase() {
         </div>
       </Link>
       <div className="relative mt-4 border bg-background p-4 shadow-[0_24px_48px_-28px_rgba(20,24,40,0.45)] sm:absolute sm:-left-6 sm:bottom-0 sm:mt-0 sm:w-[16.5rem] sm:p-5">
-        <p className="eyebrow text-[0.625rem]">Before launch</p>
+        <p className="eyebrow">Before launch</p>
         <ul className="mt-3 space-y-2">
           {shipChecks.map((c) => (
             <li key={c} className="flex items-start gap-2.5 text-small">
@@ -88,7 +85,15 @@ function HeroShowcase() {
   );
 }
 
+/** The month the hero says I'm booking: this month, or next month once we're past the 20th. */
+const monthToBook = (d = new Date()) => {
+  const m = new Date(d.getFullYear(), d.getMonth() + (d.getDate() > 20 ? 1 : 0), 1);
+  return m.toLocaleString("en-GB", { month: "long" });
+};
+
 export default function Home() {
+  const [bookingMonth, setBookingMonth] = useState(() => monthToBook());
+  useEffect(() => setBookingMonth(monthToBook()), []);
   useTitle("", "I turn AI prototypes into products people trust: fixed-price AI reliability audits, prototype-to-production builds and AI feature sprints. Start with a free teardown.");
   // The four strongest projects, all with real product shots.
   // A plain app screen on every card, framed on the grey panel: the two dark screens share the top row.
@@ -113,7 +118,7 @@ export default function Home() {
                 <span className="absolute inline-flex h-full w-full bg-primary opacity-50 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 bg-primary" />
               </span>
-              Booking December projects
+              Booking {bookingMonth} projects
             </p>
             <h1 className="mt-7 text-[2.6rem] font-light leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[3.6rem] 2xl:text-[4.4rem]">
               I turn AI prototypes into products <span className="text-primary">people&nbsp;trust.</span>
@@ -122,7 +127,7 @@ export default function Home() {
               I design, build and test AI products. I also write evaluation tasks that frontier AI labs accept, so your product is built for the moments the model gets it wrong.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <BookButton label="Book a free 30-min call" />
+              <BookButton />
               <a href="#offers" className="text-link text-muted-foreground hover:text-foreground">
                 See the offers
               </a>
@@ -163,7 +168,7 @@ export default function Home() {
         <div className="wrap">
           <SectionHead
             eyebrow="Three ways to work together"
-            heading={<>Fixed scope, <span className="text-primary">fixed price.</span></>}
+            heading={<>Fixed scope, <span className="text-primary">fixed price</span></>}
             aside="Every engagement starts with a free 30-minute call or a one-page teardown, so you can judge the work before paying for it."
           />
           <div className="mt-20 grid gap-8 md:mt-28 lg:mt-32 lg:grid-cols-3 lg:gap-8">
@@ -182,7 +187,7 @@ export default function Home() {
                     <p className="mt-5 flex-1 text-muted-foreground">{o.short}</p>
                     <p className="mt-8 border-t pt-6">
                       <span className="text-3xl font-light tracking-tight">{o.price}</span>{" "}
-                      <span className="text-small text-muted-foreground">{o.unit}</span>
+                      <span className="whitespace-nowrap text-small text-muted-foreground">{o.unit}</span>
                     </p>
                     <span className="mt-6 font-medium text-primary underline-offset-4 group-hover:underline">{o.cta}</span>
                   </div>
@@ -200,7 +205,7 @@ export default function Home() {
       {/* 4. Why me */}
       <section className="section-y border-t">
         <div className="wrap">
-          <SectionHead eyebrow="Why me" heading={<>Built by someone who <span className="text-primary">tests models.</span></>} aside="Most freelancers can build an AI feature. Few can tell you how it will fail." />
+          <SectionHead eyebrow="Why me" heading={<>Built by someone who <span className="text-primary">tests models</span></>} aside="Most freelancers can build an AI feature. Few can tell you how it will fail." />
           <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-3 lg:gap-x-14">
             {why.map((w) => (
               <div key={w.title} className="border-t pt-8">
@@ -221,18 +226,21 @@ export default function Home() {
             {picks.map(({ p, image }) => <ProjectCard key={p.slug} p={p} image={image} />)}
           </div>
           <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link to="/work" className="btn-ghost">See all {projects.length} case studies</Link>
+            <Link to="/work" className="btn-ghost">See all {caseProjects.length} case studies</Link>
             <Link to="/gallery" className="text-link text-muted-foreground hover:text-foreground">Gallery</Link>
           </div>
         </div>
       </section>
 
+      {/* 6b. Client quotes (only approved ones) */}
+      <Testimonials />
+
       {/* 7. After you book */}
       <section className="section-y border-t">
         <div className="wrap">
-          <SectionHead eyebrow="After you book" heading={<>No surprises, <span className="text-primary">from day one.</span></>} />
+          <SectionHead eyebrow="After you book" heading={<>No surprises, <span className="text-primary">from day one</span></>} />
           <div className="mt-20 md:mt-28">
-            <IllustratedSteps steps={after} />
+            <IllustratedSteps steps={process} />
           </div>
         </div>
       </section>
@@ -242,7 +250,7 @@ export default function Home() {
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-x-20">
           <div className="lg:col-span-5">
             <p className="eyebrow">Questions</p>
-            <h2 className="h-section mt-8">Before you <span className="text-primary">book.</span></h2>
+            <h2 className="h-section mt-8">Before you <span className="text-primary">book</span></h2>
             <p className="mt-6 max-w-sm text-muted-foreground">
               Something else? <a href={`mailto:${contact.email}`} className="text-foreground underline underline-offset-4 hover:text-primary">Email me</a>.
             </p>
