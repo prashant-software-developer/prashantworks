@@ -146,7 +146,7 @@ export const content: Record<string, CaseContent> = {
     outcome: [
       "Live at strongroom.fynolabs.si, with sign-in by email or Google and a sample-data mode that needs no account.",
       "iPhone and Android apps built from the same code with Capacitor, with native speech, share-sheet export and haptics.",
-      "35 unit tests on the money, date, CSV and voice logic, plus 43 click-through checks of every flow in both themes.",
+      "62 unit tests on the money, date, CSV, voice and quick-add logic, plus 43 click-through checks of every flow in both themes.",
       "28 security checks through the public API: signed-out visitors get nothing and nobody can read another person’s rows.",
       "Phone-first layout checked at 320, 360 and 390 px: 44 px touch targets, 16 px field text, reduced motion honoured.",
     ],

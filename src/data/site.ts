@@ -2,12 +2,12 @@ export const img = (id: string) => `/img/${id}.webp`;
 
 export const contact = {
   name: "Prashant Kumar Singh",
-  email: "prashantkumarsingh.work@gmail.com",
+  email: "hello@fynolabs.si",
   phone: "+91 80093 96321",
   phoneHref: "tel:+918009396321",
   location: "Varanasi, India · Remote",
   call: "https://cal.com/prashantkumarsingh/free-product-discovery-call",
-  cv: "https://drive.google.com/file/d/1FkhbsixJt0e38InoJ-Jwux-1TYOxv-fk/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1tMUPRGc77TyzkYvkSLRWOqghnfycbE7Q/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/prashant-product-engineer/",
   x: "https://x.com/prashantworkss",
   github: "https://github.com/prashant-software-developer",
@@ -92,31 +92,6 @@ export const experience = [
     ],
   },
   {
-    role: "Co-founder",
-    company: "AlloBlue",
-    note: "Business phone line with an AI receptionist for small US teams",
-    url: "https://alloblue.com/",
-    period: "Nov 2026 – Present",
-    caseSlug: "alloblue",
-    points: [
-      "Co-founded AlloBlue: a US business number for small teams, with Eva, an AI receptionist that answers when nobody can and sends the team a summary of every call.",
-      "Work on the product end to end: setup in about five minutes with no hardware, a shared conversation hub, and AI summaries and transcripts for every call.",
-      "Eva answers only from what the business gives her and hands every other question to the team.",
-    ],
-  },
-  {
-    role: "Partner, product & engineering",
-    company: "Wispel",
-    note: "Parallel dialer for outbound sales teams · US & UK",
-    url: "https://wispel.app/",
-    period: "Nov 2026 – Present",
-    caseSlug: "wispel",
-    points: [
-      "Back at Wispel as a partner, building and growing the product with the founders.",
-      "Wispel dials five numbers at once and connects a rep only when a person answers, with machine and phone-menu detection, voicemail drops and number health scores.",
-    ],
-  },
-  {
     role: "AI Evaluation Contractor",
     company: "Expert data platforms",
     note: "Coding agents and web UI evaluation",
@@ -138,19 +113,6 @@ export const experience = [
       "Own features end to end across iOS, Android, Web and browser extensions, with a shared component library keeping every platform consistent.",
       "Built an integrations hub for CRMs and calendars, and rebuilt admin workflows for license management, user access and settings.",
       "Led product UX for onboarding, power dialers, call logs, analytics and in-call and post-call actions, then built them in code.",
-    ],
-  },
-  {
-    role: "Software Developer & Product Designer",
-    company: "Wispel",
-    note: "AI parallel dialer for B2B sales teams · Paris (Remote)",
-    url: "https://wispel.app/",
-    period: "Oct 2022 – Sep 2024",
-    points: [
-      "Early engineer on Wispel, a parallel dialer that connects outbound reps to live decision-makers, working directly with the founders from prototype to production.",
-      "Built real-time calling, messaging and email on the Vonage SDK with React and Redux.",
-      "Engineered Node.js, Express and MongoDB services on AWS, integrating Freshsales, GoHighLevel and Google APIs.",
-      "Turned user and market research into rapid Next.js prototypes that set feature priorities.",
     ],
   },
 ];

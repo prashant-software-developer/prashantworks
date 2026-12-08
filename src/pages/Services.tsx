@@ -67,7 +67,7 @@ export default function Services() {
                   <p className="mt-8">
                     <span className="text-5xl font-light tracking-tight">{o.price}</span>
                   </p>
-                  <p className="mt-2 text-small text-muted-foreground">{o.unit}</p>
+                  <p className="mt-2 whitespace-nowrap text-small text-muted-foreground">{o.unit}</p>
                   <Link to={`/book?topic=${o.id}`} className={`mt-8 ${"featured" in o && o.featured ? "btn-primary" : "btn-ghost"}`}>{o.cta}</Link>
                 </div>
                 <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">

@@ -98,7 +98,7 @@ export const content: Record<string, CaseContent> = {
     tagline: "See how your workforce uses AI, and keep sensitive data out of it",
     summary: "An admin console for real-time oversight of how employees use AI tools: it monitors prompts, redacts sensitive data, governs MCP tool use and brings risks into one dashboard. It’s built for security and IT teams. I designed the product end to end, from the overview and policy screens to agent observability, device inventory and the audit log.",
     seo: {
-      title: "AI Governance Console: SaaS UX case study",
+      title: "Vyuu: AI governance console, SaaS UX case study",
       description: "Case study: an AI governance console that monitors prompts, redacts sensitive data and governs MCP tools. Freelance product designer; designed end to end.",
       keywords: ["AI governance dashboard design", "enterprise SaaS UX case study", "AI security product design", "admin console UX design", "MCP security UI", "B2B dashboard designer", "freelance product designer for AI startups"],
     },
@@ -125,7 +125,7 @@ export const content: Record<string, CaseContent> = {
     ],
     journey: { title: "From rollout to enforcement", steps: ["Deploy to devices", "See AI usage", "Spot a risk", "Set a policy", "Review the audit log"], key: 3 },
     structure: {
-      root: "AI Governance Console",
+      root: "Vyuu",
       groups: [
         { name: "Overview", items: ["Workforce AI use", "Prompt analytics", "App usage"] },
         { name: "Protection", items: ["Prompt Protection", "Classifier engine", "LLM connectors"] },

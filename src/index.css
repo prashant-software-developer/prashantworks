@@ -26,7 +26,7 @@
 @layer components {
   /* Layout rhythm, same as fynolabs.si */
   .wrap { @apply mx-auto w-full max-w-[1440px] px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24; }
-  .section-y { @apply py-28 md:py-40 lg:py-48; }
+  .section-y { @apply py-16 md:py-24 lg:py-28; }
   .eyebrow { @apply text-eyebrow uppercase text-muted-foreground; }
   .display { @apply text-display font-light tracking-tight; }
   .h-section { @apply text-section font-light tracking-tight; }

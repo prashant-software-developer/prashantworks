@@ -82,14 +82,14 @@ export default function Work() {
         </div>
       </section>
 
-      {/* The archive: projects written up without screens, as small drawn tiles with a category filter. */}
+      {/* The archive: projects without screens, listed in brief with a category filter (no case pages). */}
       {more.length > 0 && (
         <section className="section-y border-t">
           <div className="wrap">
             <SectionHead
               eyebrow="The archive"
               heading={<>{more.length} more projects, <span className="text-primary">in brief.</span></>}
-              aside="Earlier and smaller work, written up without screens. Pick one and ask me about it on a call: I can walk you through the thinking."
+              aside={<>Earlier and smaller work, mostly designed in Figma, listed without screens or write-ups. Want to see one? <Link to="/book" className="text-foreground underline underline-offset-4 hover:text-primary">Ask me on a call</Link> and I'll walk you through the file.</>}
             />
             <div role="tablist" aria-label="Filter the archive" className="mt-16 flex flex-wrap gap-2">
               {archiveCats.map((c) => {
@@ -106,16 +106,13 @@ export default function Work() {
             <ul className="mt-12 grid gap-x-14 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
               {archive.map((p, i) => (
                 <li key={p.slug} className={!open && i >= ARCHIVE_FIRST ? "hidden" : ""}>
-                  <Link to={`/work/${p.slug}`} className="group flex gap-4 border-t py-7">
-                    <Glyph icon={p.icon} className="mt-1 h-5 w-5 shrink-0 text-primary/70 transition-colors group-hover:text-primary" />
+                  <div className="flex gap-4 border-t py-7">
+                    <Glyph icon={p.icon} className="mt-1 h-5 w-5 shrink-0 text-primary/70" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-baseline justify-between gap-4">
-                        <span className="text-body-lg leading-snug transition-colors group-hover:text-primary">{p.title}</span>
-                        <span aria-hidden="true" className="-translate-x-2 text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">&rarr;</span>
-                      </span>
+                      <span className="block text-body-lg leading-snug">{p.title}</span>
                       <span className="mt-1.5 block text-small text-muted-foreground">{p.short}</span>
                     </span>
-                  </Link>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -133,8 +130,8 @@ export default function Work() {
       {/* In-house */}
       <section className="section-y border-t bg-[hsl(225_20%_98.5%)]">
         <div className="wrap">
-          <SectionHead eyebrow="In-house" heading={<>Product work <span className="text-primary">inside a team</span></>} aside="My full-time roles, kept separate from client work: the design thinking behind products used every day." />
-          <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <SectionHead eyebrow="In-house" heading={<>Product work <span className="text-primary">inside a team</span></>} aside="My full-time role, kept separate from client work: the design thinking behind a product used every day." />
+          <div className={`mt-16 grid gap-10 lg:gap-12 ${inhouse.length > 1 ? "lg:grid-cols-2" : "lg:max-w-[58rem]"}`}>
             {inhouse.map((p) => (
               <Link key={p.slug} to={`/work/${p.slug}`} className="group grid gap-6 border bg-background p-8 transition-colors hover:border-foreground/30 md:grid-cols-2 md:p-10 md:gap-10">
                 {p.cover && <Shot id={p.cover} alt={`${p.title}: ${p.short}`} sizes="(min-width: 1024px) 25vw, 90vw" />}

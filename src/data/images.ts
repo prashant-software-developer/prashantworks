@@ -167,4 +167,9 @@ export const images: Record<string, { w: number; h: number; v: number[] }> = {
   "strongroom/09": { w: 1080, h: 1350, v: [800] },
   "strongroom-cover": { w: 3200, h: 2400, v: [800, 1600, 2400] },
   "picstone-cover": { w: 3200, h: 2400, v: [800, 1600, 2400] },
+  "wispel/01": { w: 1480, h: 866, v: [800, 1480] },
+  "wispel/02": { w: 1440, h: 840, v: [800, 1440] },
+  "smart-calendar/01": { w: 1440, h: 1094, v: [800, 1440] },
+  "smart-calendar/02": { w: 1440, h: 1094, v: [800, 1440] },
+  "smart-calendar/03": { w: 1440, h: 1001, v: [800, 1440] },
 };

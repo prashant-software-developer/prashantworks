@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Blueprint, ChatArt, IllustratedSteps, ReviewArt, StackArt } from "../components/Art";
 import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout";
@@ -5,9 +6,10 @@ import { Glyph } from "../components/Glyphs";
 import { useTitle } from "../components/useTitle";
 import type { IconKey } from "../data/cases/types";
 import { contact, faqs, offers, forWho } from "../data/site";
-import { projects } from "../data/projects";
+import { caseProjects, projects } from "../data/projects";
 import { Img } from "../components/Shot";
 import { ProjectCard } from "../components/ProjectCard";
+import { Testimonials } from "../components/Testimonials";
 
 /*
  * Page plan (Nov 2026 repositioning: AI prototypes into products people trust):
@@ -50,7 +52,7 @@ const heroProof = [
 ];
 
 /* Real proof instead of abstract art: Strongroom, live, with the checks it shipped with (all from its own test notes). */
-const shipChecks = ["35 unit tests passing", "28 security checks", "Phone-first, from 320 px wide"];
+const shipChecks = ["62 unit tests passing", "28 security checks", "Phone-first, from 320 px wide"];
 
 function HeroShowcase() {
   return (
@@ -88,7 +90,15 @@ function HeroShowcase() {
   );
 }
 
+/** The month the hero says I'm booking: this month, or next month once we're past the 20th. */
+const monthToBook = (d = new Date()) => {
+  const m = new Date(d.getFullYear(), d.getMonth() + (d.getDate() > 20 ? 1 : 0), 1);
+  return m.toLocaleString("en-GB", { month: "long" });
+};
+
 export default function Home() {
+  const [bookingMonth, setBookingMonth] = useState(() => monthToBook());
+  useEffect(() => setBookingMonth(monthToBook()), []);
   useTitle("", "I turn AI prototypes into products people trust: fixed-price AI reliability audits, prototype-to-production builds and AI feature sprints. Start with a free teardown.");
   // The four strongest projects, all with real product shots.
   // A plain app screen on every card, framed on the grey panel: the two dark screens share the top row.
@@ -113,7 +123,7 @@ export default function Home() {
                 <span className="absolute inline-flex h-full w-full bg-primary opacity-50 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 bg-primary" />
               </span>
-              Booking December projects
+              Booking {bookingMonth} projects
             </p>
             <h1 className="mt-7 text-[2.6rem] font-light leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[3.6rem] 2xl:text-[4.4rem]">
               I turn AI prototypes into products <span className="text-primary">people&nbsp;trust.</span>
@@ -182,7 +192,7 @@ export default function Home() {
                     <p className="mt-5 flex-1 text-muted-foreground">{o.short}</p>
                     <p className="mt-8 border-t pt-6">
                       <span className="text-3xl font-light tracking-tight">{o.price}</span>{" "}
-                      <span className="text-small text-muted-foreground">{o.unit}</span>
+                      <span className="whitespace-nowrap text-small text-muted-foreground">{o.unit}</span>
                     </p>
                     <span className="mt-6 font-medium text-primary underline-offset-4 group-hover:underline">{o.cta}</span>
                   </div>
@@ -221,11 +231,14 @@ export default function Home() {
             {picks.map(({ p, image }) => <ProjectCard key={p.slug} p={p} image={image} />)}
           </div>
           <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link to="/work" className="btn-ghost">See all {projects.length} case studies</Link>
+            <Link to="/work" className="btn-ghost">See all {caseProjects.length} case studies</Link>
             <Link to="/gallery" className="text-link text-muted-foreground hover:text-foreground">Gallery</Link>
           </div>
         </div>
       </section>
+
+      {/* 6b. Client quotes (only approved ones) */}
+      <Testimonials />
 
       {/* 7. After you book */}
       <section className="section-y border-t">

@@ -63,6 +63,7 @@ export type Project = {
   title: string;                  // public name (client names anonymised)
   short: string;                  // 2–5 words: what it is
   kind: Kind;
+  typeLabel?: string;             // overrides the "Type" shown on cards and the case page
   category: Category;
   role: string;                   // e.g. "Product design" or "Design + development"
   scope: string[];                // e.g. ["UX research", "UI design", "Design system"]

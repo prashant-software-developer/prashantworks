@@ -26,7 +26,7 @@ function Orbit() {
   const tiles = [
     { c: "FynoLabs", pos: "left-[6%] top-[14%]" },
     { c: "Ringover", pos: "right-[4%] top-[30%]" },
-    { c: "Wispel", pos: "left-[14%] bottom-[10%]" },
+    { c: "IIIT Sonepat", pos: "left-[14%] bottom-[10%]" },
     { c: "Expert data platforms", pos: "right-[16%] bottom-[6%]" },
   ];
   return (
