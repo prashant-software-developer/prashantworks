@@ -118,7 +118,7 @@ export const experience = [
 ];
 
 export const ownProjects = [
-  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", text: "A finance app for India with a 3D vault interface, voice entry and statement import, on web, iPhone and Android." },
+  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", text: "A finance app for India with a 3D vault interface, voice entry and statement import. Live on the web, with iPhone and Android builds." },
   { name: "AlloBlue", url: "https://alloblue.com/", text: "Co-founder. A business phone line for small US teams, with Eva, an AI receptionist for missed calls." },
   { name: "QriosX", url: "https://www.qriosx.com/", text: "AI coaching with grit-based challenges, journaling and learning dashboards." },
   { name: "LinkSaver", url: "https://www.linksaver.in/", text: "Resource manager in React and Go, with a Chrome extension." },
@@ -142,8 +142,8 @@ export const audiences = [
 ];
 
 export const process = [
-  { when: "Day 1", title: "Free call or teardown", text: "Send a link or book 30 minutes. You get a one-page list of what to fix, keep or cut, free." },
-  { when: "Within a week", title: "Fixed scope and price", text: "Deliverables, dates and price agreed in writing before any work starts." },
+  { when: "Day 1", title: "Free call or teardown", text: "Book 30 minutes or send a link. Within 48 hours you get a one-page list of what to keep, fix and cut, yours either way." },
+  { when: "Within a week", title: "Fixed scope and price", text: "Deliverables, dates and price agreed in writing before any work starts. Nothing added silently." },
   { when: "Then", title: "Build, test, ship", text: "Working builds every few days, evals where AI is involved, and 30 days of support after launch." },
 ];
 

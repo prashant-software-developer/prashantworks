@@ -8,7 +8,7 @@ export const content: Record<string, CaseContent> = {
   strongroom: {
     tagline: "A money book for India: every account, the whole April-to-March year, on one page",
     summary:
-      "Strongroom is a personal finance app for people in India. You add your accounts, import a bank statement or just say what you spent, and see your whole financial year in one place. I designed and built it end to end: the product, the 3D vault interface, the live drawings, the voice entry, the database and the iPhone and Android apps.",
+      "Strongroom is a personal finance app for people in India. You add your accounts, import a bank statement or just say what you spent, and see your whole financial year in one place. I designed and built it end to end: the product, the 3D vault interface, the live drawings, the voice entry, the database and the iPhone and Android builds.",
     seo: {
       title: "Strongroom: finance app design and build",
       description:
@@ -145,7 +145,7 @@ export const content: Record<string, CaseContent> = {
     ],
     outcome: [
       "Live at strongroom.fynolabs.si, with sign-in by email or Google and a sample-data mode that needs no account.",
-      "iPhone and Android apps built from the same code with Capacitor, with native speech, share-sheet export and haptics.",
+      "iPhone and Android apps set up from the same code with Capacitor, with native speech, share-sheet export and haptics.",
       "62 unit tests on the money, date, CSV, voice and quick-add logic, plus 43 click-through checks of every flow in both themes.",
       "28 security checks through the public API: signed-out visitors get nothing and nobody can read another person’s rows.",
       "Phone-first layout checked at 320, 360 and 390 px: 44 px touch targets, 16 px field text, reduced motion honoured.",

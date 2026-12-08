@@ -175,7 +175,7 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
       <section className="pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="wrap">
           <nav aria-label="Breadcrumb" className="eyebrow flex items-center gap-2">
-            <Link to="/work" className="inline-flex items-center gap-2 hover:text-foreground">Work</Link>
+            <Link to="/work" className="inline-flex min-h-11 items-center gap-2 hover:text-foreground">Work</Link>
             <span>/</span>
             <span className="text-foreground">{p.title}</span>
           </nav>

@@ -13,7 +13,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /* Things built on my own, each with its screen (Picstone has none saved, so it gets a drawing). */
 const projects = [
-  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", image: "strongroom/02", text: "A finance app for India: a 3D vault interface, voice entry and bank statement import, on web, iPhone and Android.", tag: "Design + build", slug: "strongroom" },
+  { name: "Strongroom", url: "https://strongroom.fynolabs.si/", image: "strongroom/02", text: "A finance app for India: a 3D vault interface, voice entry and bank statement import. Live on the web, with iPhone and Android builds.", tag: "Design + build", slug: "strongroom" },
   { name: "AlloBlue", url: "https://alloblue.com/", image: "", text: "A business phone line for small US teams, with Eva, an AI receptionist that answers when nobody can.", tag: "Co-founder" },
   { name: "QriosX", url: "https://www.qriosx.com/", image: "14ea830a66", text: "AI coaching with grit-based challenges, journaling and learning dashboards.", tag: "Design + build" },
   { name: "LinkSaver", url: "https://www.linksaver.in/", image: "4619e38d1d", text: "A resource manager in React and Go, with nested folders and a Chrome extension.", tag: "Design + build" },
@@ -79,10 +79,10 @@ export default function About() {
               I build AI products, <span className="text-primary">and test how they fail.</span>
             </h1>
             <p className="mt-8 max-w-lg text-body-lg text-muted-foreground lg:text-xl lg:leading-relaxed">
-              At Ringover I design and ship conversational AI used by global sales teams. At FynoLabs I run AI training programmes for frontier labs and data partners, and I author benchmark tasks myself. In my own time I build products end to end; the latest is Strongroom, a finance app on web, iPhone and Android. You get one person who understands the model, the product and the user.
+              At Ringover I design and ship conversational AI used by global sales teams. At FynoLabs I run AI training programmes for frontier labs and data partners, and I author benchmark tasks myself. In my own time I build products end to end; the latest is Strongroom, a finance app for India, live on the web with iPhone and Android builds. You get one person who understands the model, the product and the user.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <BookButton label="Book a free 30-min call" />
+              <BookButton />
               <Link to="/work" className="text-link text-muted-foreground hover:text-foreground">See case studies</Link>
             </div>
           </div>

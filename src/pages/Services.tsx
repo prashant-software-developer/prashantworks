@@ -89,7 +89,7 @@ export default function Services() {
             );
           })}
           <div className="grid gap-6 py-12 text-muted-foreground md:grid-cols-2 md:gap-x-20">
-            <p><span className="text-foreground">Starting from an idea?</span> A design sprint ($2,000, 5 days) gives you a clickable prototype and a scope any developer can quote from. An MVP sprint ($3,000, 3 weeks) designs, builds and deploys one flow. <Link to="/book?topic=product" className="text-foreground underline underline-offset-4 hover:text-primary">Book a call</Link>.</p>
+            <p><span className="text-foreground">Starting from an idea?</span> A design sprint ($2,000, 5 days) gives you a clickable prototype and a scope any developer can quote from. An MVP sprint ($3,000, 3 weeks) designs, builds and deploys one flow. <Link to="/book?topic=product" className="text-foreground underline underline-offset-4 hover:text-primary">Book a free call</Link>.</p>
             <p><span className="text-foreground">Ongoing help after launch?</span> Monthly support for fixes, features and AI tuning, agreed on a call. AI training programmes run through <a href={contact.fynolabs} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">FynoLabs</a>.</p>
           </div>
         </div>

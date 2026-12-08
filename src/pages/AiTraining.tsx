@@ -1,6 +1,6 @@
 import { Blueprint, DiffArt, PaperArt, ReviewArt, TerminalArt, IllustratedSteps } from "../components/Art";
 import { Link } from "react-router-dom";
-import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout";
+import { BookButton, Closing, SectionHead } from "../components/Layout";
 import { useTitle } from "../components/useTitle";
 import { contact } from "../data/site";
 
@@ -31,6 +31,7 @@ const tiers = [
     text: "Send one task, rubric or test suite. You get a written review: where an agent could shortcut it, what the tests miss, and how to fix it.",
     items: ["One task, rubric or test suite", "Shortcut and reward-hacking check", "Test coverage gaps", "Written fixes you keep", "NDA signed first if you need one"],
     cta: "Send a task",
+    mail: true,
   },
   {
     name: "Paid pilot",
@@ -87,9 +88,9 @@ export default function AiTraining() {
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <BookButton topic="data" label="Get a free task review" />
-                <a href={`mailto:${contact.email}?subject=Free%2048-hour%20task%20review`} className="text-link text-muted-foreground hover:text-foreground">Email a task</a>
+                <a href={`mailto:${contact.email}?subject=Free%2048-hour%20task%20review`} className="text-link text-muted-foreground hover:text-foreground">Send a task</a>
               </div>
-              <Reassure className="mt-4" />
+              <p className="mt-4 text-small text-muted-foreground">Free · Written review in 48 hours · NDA on request</p>
             </div>
           </div>
         </div>
@@ -163,7 +164,11 @@ export default function AiTraining() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/book?topic=data" className={`mt-10 ${t.featured ? "btn-primary" : "btn-ghost"}`}>{t.cta}</Link>
+                {"mail" in t && t.mail ? (
+                  <a href={`mailto:${contact.email}?subject=Free%2048-hour%20task%20review`} className={`mt-10 ${t.featured ? "btn-primary" : "btn-ghost"}`}>{t.cta}</a>
+                ) : (
+                  <Link to="/book?topic=data" className={`mt-10 ${t.featured ? "btn-primary" : "btn-ghost"}`}>{t.cta}</Link>
+                )}
               </div>
             ))}
           </div>
@@ -184,7 +189,7 @@ export default function AiTraining() {
         </div>
       </section>
 
-      <Closing topic="data" heading={<>Have a task you're unsure about?<br /><span className="text-primary">Send it. Review in 48 hours.</span></>} body="One task, rubric or test suite. You get written fixes for free, and a pilot plan if you want one." />
+      <Closing topic="data" send={{ label: "Send a task for review", subject: "Free 48-hour task review" }} note="Free · Written review in 48 hours · NDA on request" heading={<>Have a task you're unsure about?<br /><span className="text-primary">Send it. Review in 48 hours.</span></>} body="One task, rubric or test suite. You get written fixes for free, and a pilot plan if you want one." />
     </>
   );
 }

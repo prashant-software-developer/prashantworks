@@ -5,7 +5,7 @@ import { BookButton, Closing, Reassure, SectionHead } from "../components/Layout
 import { Glyph } from "../components/Glyphs";
 import { useTitle } from "../components/useTitle";
 import type { IconKey } from "../data/cases/types";
-import { contact, faqs, offers, forWho } from "../data/site";
+import { contact, faqs, offers, forWho, process } from "../data/site";
 import { caseProjects, projects } from "../data/projects";
 import { Img } from "../components/Shot";
 import { ProjectCard } from "../components/ProjectCard";
@@ -39,11 +39,6 @@ const why = [
 ];
 
 
-const after = [
-  { when: "Day 1", title: "Free 30-minute call", text: "Your product, your users and what is breaking. My honest view, even if it is \"don't build this yet\"." },
-  { when: "Within 48 hours", title: "Free teardown", text: "A one-page list of what to keep, fix and cut, yours to keep either way." },
-  { when: "Then", title: "Fixed price, in writing", text: "Scope, dates and price agreed before any work starts. Nothing added silently." },
-];
 
 const heroProof = [
   { value: "22+", label: "products shipped" },
@@ -69,7 +64,7 @@ function HeroShowcase() {
         </div>
       </Link>
       <div className="relative mt-4 border bg-background p-4 shadow-[0_24px_48px_-28px_rgba(20,24,40,0.45)] sm:absolute sm:-left-6 sm:bottom-0 sm:mt-0 sm:w-[16.5rem] sm:p-5">
-        <p className="eyebrow text-[0.625rem]">Before launch</p>
+        <p className="eyebrow">Before launch</p>
         <ul className="mt-3 space-y-2">
           {shipChecks.map((c) => (
             <li key={c} className="flex items-start gap-2.5 text-small">
@@ -132,7 +127,7 @@ export default function Home() {
               I design, build and test AI products. I also write evaluation tasks that frontier AI labs accept, so your product is built for the moments the model gets it wrong.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <BookButton label="Book a free 30-min call" />
+              <BookButton />
               <a href="#offers" className="text-link text-muted-foreground hover:text-foreground">
                 See the offers
               </a>
@@ -173,7 +168,7 @@ export default function Home() {
         <div className="wrap">
           <SectionHead
             eyebrow="Three ways to work together"
-            heading={<>Fixed scope, <span className="text-primary">fixed price.</span></>}
+            heading={<>Fixed scope, <span className="text-primary">fixed price</span></>}
             aside="Every engagement starts with a free 30-minute call or a one-page teardown, so you can judge the work before paying for it."
           />
           <div className="mt-20 grid gap-8 md:mt-28 lg:mt-32 lg:grid-cols-3 lg:gap-8">
@@ -210,7 +205,7 @@ export default function Home() {
       {/* 4. Why me */}
       <section className="section-y border-t">
         <div className="wrap">
-          <SectionHead eyebrow="Why me" heading={<>Built by someone who <span className="text-primary">tests models.</span></>} aside="Most freelancers can build an AI feature. Few can tell you how it will fail." />
+          <SectionHead eyebrow="Why me" heading={<>Built by someone who <span className="text-primary">tests models</span></>} aside="Most freelancers can build an AI feature. Few can tell you how it will fail." />
           <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-3 lg:gap-x-14">
             {why.map((w) => (
               <div key={w.title} className="border-t pt-8">
@@ -243,9 +238,9 @@ export default function Home() {
       {/* 7. After you book */}
       <section className="section-y border-t">
         <div className="wrap">
-          <SectionHead eyebrow="After you book" heading={<>No surprises, <span className="text-primary">from day one.</span></>} />
+          <SectionHead eyebrow="After you book" heading={<>No surprises, <span className="text-primary">from day one</span></>} />
           <div className="mt-20 md:mt-28">
-            <IllustratedSteps steps={after} />
+            <IllustratedSteps steps={process} />
           </div>
         </div>
       </section>
@@ -255,7 +250,7 @@ export default function Home() {
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-x-20">
           <div className="lg:col-span-5">
             <p className="eyebrow">Questions</p>
-            <h2 className="h-section mt-8">Before you <span className="text-primary">book.</span></h2>
+            <h2 className="h-section mt-8">Before you <span className="text-primary">book</span></h2>
             <p className="mt-6 max-w-sm text-muted-foreground">
               Something else? <a href={`mailto:${contact.email}`} className="text-foreground underline underline-offset-4 hover:text-primary">Email me</a>.
             </p>

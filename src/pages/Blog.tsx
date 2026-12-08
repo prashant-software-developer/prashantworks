@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Closing } from "../components/Layout";
+import { Closing, Filters } from "../components/Layout";
 import { useTitle } from "../components/useTitle";
 import { heroGif, heroStill, postPath, readingTime, sortedPosts, trackLabel, type BlogPost, type Track } from "../data/blog";
 
@@ -64,19 +64,9 @@ export default function Blog() {
 
       <section className="pb-24 pt-8 md:pb-32">
         <div className="wrap">
-          <div className="mb-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-b pb-5 md:mb-16">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                onClick={() => setFilter(f.key)}
-                aria-pressed={filter === f.key}
-                className={`text-eyebrow uppercase tracking-wider transition-colors ${filter === f.key ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-              >
-                {f.label}
-              </button>
-            ))}
-            <span className="ml-auto text-small text-muted-foreground">{list.length} posts</span>
+          <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b pb-6 md:mb-16">
+            <Filters label="Filter posts" value={filter} onChange={setFilter} items={FILTERS.map((x) => ({ key: x.key, label: x.label }))} />
+            <span className="text-small text-muted-foreground">{list.length} posts</span>
           </div>
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
             {list.map((p, i) => <Card key={p.slug} p={p} eager={i < 2} />)}

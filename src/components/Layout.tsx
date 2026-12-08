@@ -6,14 +6,18 @@ import { contact } from "../data/site";
 const nav = [
   { to: "/work", label: "Work" },
   { to: "/services", label: "Services" },
+  { to: "/ai-training", label: "AI Training" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
 ];
 
+/** One label everywhere for the main action; the small print under it says free, 30 minutes. */
+export const BOOK_LABEL = "Book a free call";
+
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /** The one action this site is built for. */
-export function BookButton({ topic, label = "Book a free call", className = "" }: { topic?: string; label?: string; className?: string }) {
+export function BookButton({ topic, label = BOOK_LABEL, className = "" }: { topic?: string; label?: string; className?: string }) {
   return (
     <Link to={topic ? `/book?topic=${topic}` : "/book"} onClick={() => trackEvent("book_click", { topic: topic ?? "general", from: typeof location !== "undefined" ? location.pathname : "" })} className={`btn-primary ${className}`}>
       {label}
@@ -48,13 +52,14 @@ function Header() {
 
   return (
     <header className={`sticky top-0 z-40 border-b bg-background ${scrolled || open ? "border-border" : "border-transparent"}`}>
-      <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link to="/" className="flex items-center gap-3 text-body font-medium tracking-tight" aria-label="Prashant Kumar Singh, home">
-          <Mark />
+      <div className="wrap flex h-16 items-center justify-between gap-3 md:h-20 md:gap-6">
+        {/* Phones: the name stays on one line; the mark steps aside under 400 px to make room for the button */}
+        <Link to="/" className="flex min-h-11 items-center gap-3 whitespace-nowrap text-[0.9375rem] font-medium tracking-tight sm:text-body" aria-label="Prashant Kumar Singh, home">
+          <Mark className="h-6 w-6 max-[399px]:hidden" />
           Prashant Kumar Singh
         </Link>
-        <div className="hidden items-center gap-10 lg:flex">
-          <nav className="flex items-center gap-10" aria-label="Main">
+        <div className="hidden items-center gap-8 lg:flex xl:gap-10">
+          <nav className="flex items-center gap-7 xl:gap-10" aria-label="Main">
             {nav.map((n) => (
               <NavLink
                 key={n.to}
@@ -65,10 +70,11 @@ function Header() {
               </NavLink>
             ))}
           </nav>
-          <Link to="/book" className="btn-primary min-h-10 px-5">Book a call</Link>
+          <Link to="/book" onClick={() => trackEvent("book_click", { topic: "general", from: "header" })} className="btn-primary min-h-10 px-5">{BOOK_LABEL}</Link>
         </div>
-        <div className="flex items-center gap-2 lg:hidden">
-          <Link to="/book" className="btn-primary min-h-10 px-4 text-xs">Book a call</Link>
+        <div className="flex items-center gap-1 lg:hidden">
+          {/* Shorter on phones so the name, the button and the menu fit at 320 px */}
+          <Link to="/book" onClick={() => trackEvent("book_click", { topic: "general", from: "header" })} className="btn-primary min-h-10 whitespace-nowrap px-3 text-xs max-[359px]:hidden">Book a call</Link>
           <button
             className="-mr-2 flex h-11 w-11 items-center justify-center"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -88,14 +94,24 @@ function Header() {
               {n.label}
             </Link>
           ))}
+          <BookButton className="mt-8 w-full" />
+          <Reassure className="mt-3 text-center" />
         </nav>
       )}
     </header>
   );
 }
 
-/** Closing band at the end of every page: one clear next step. */
-export function Closing({ eyebrow = "Next step", heading, body, topic, label, note }: { eyebrow?: string; heading?: ReactNode; body?: string; topic?: string; label?: string; note?: string }) {
+/**
+ * Closing band at the end of every page: one clear next step.
+ * By default the step is a free call. When the heading promises something written (a teardown, a task review),
+ * pass `send` so the main button opens an email instead, and the call becomes the second option.
+ */
+export function Closing({ eyebrow = "Next step", heading, body, topic, label, note, send }: { eyebrow?: string; heading?: ReactNode; body?: string; topic?: string; label?: string; note?: string; send?: { label: string; subject: string } }) {
+  const linkCls = "text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground";
+  const whatsapp = (
+    <a href={`https://wa.me/${contact.phoneHref.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hi Prashant, I'd like a free teardown of my product: ")}`} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { from: "closing" })} className={linkCls}>message on WhatsApp</a>
+  );
   return (
     <section className="py-20 md:py-28">
       <div className="wrap">
@@ -116,12 +132,23 @@ export function Closing({ eyebrow = "Next step", heading, body, topic, label, no
               {body ?? "Pick a time that suits you. You'll leave the call with a clear next step, whether we work together or not."}
             </p>
             <div className="mt-10 flex flex-col items-center">
-              <BookButton topic={topic} label={label} />
+              {send ? (
+                <a href={`mailto:${contact.email}?subject=${encodeURIComponent(send.subject)}`} onClick={() => trackEvent("email_click", { from: "closing", topic: topic ?? "general" })} className="btn-primary">
+                  {send.label}
+                </a>
+              ) : (
+                <BookButton topic={topic} label={label} />
+              )}
               {note ? <p className="mt-5 text-small text-muted-foreground">{note}</p> : <Reassure className="mt-5" />}
-              <p className="mt-8 text-small text-muted-foreground">
-                Prefer to write? <a href={`mailto:${contact.email}?subject=Free%20teardown`} onClick={() => trackEvent("email_click", { from: "closing" })} className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Email a link</a> or{" "}
-                <a href={`https://wa.me/${contact.phoneHref.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hi Prashant, I'd like a free teardown of my product: ")}`} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { from: "closing" })} className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">message on WhatsApp</a>.
-              </p>
+              {send ? (
+                <p className="mt-8 text-small text-muted-foreground">
+                  Or write to <a href={`mailto:${contact.email}`} className={linkCls}>{contact.email}</a>. Prefer to talk? <Link to={topic ? `/book?topic=${topic}` : "/book"} onClick={() => trackEvent("book_click", { topic: topic ?? "general", from: "closing" })} className={linkCls}>Book a free call</Link> or {whatsapp}.
+                </p>
+              ) : (
+                <p className="mt-8 text-small text-muted-foreground">
+                  Prefer to write? <a href={`mailto:${contact.email}?subject=Free%20teardown`} onClick={() => trackEvent("email_click", { from: "closing" })} className={linkCls}>Email a link</a> or {whatsapp}.
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -131,8 +158,9 @@ export function Closing({ eyebrow = "Next step", heading, body, topic, label, no
 }
 
 function Footer() {
-  const col = "space-y-3 text-small";
-  const a = "block text-muted-foreground transition-colors hover:text-foreground";
+  // Phones: each link is a 44px row; from lg up the column goes back to its tight rhythm.
+  const col = "text-small lg:space-y-3";
+  const a = "flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground lg:block lg:min-h-0";
   return (
     <footer>
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-12 pb-16 pt-8 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-20 lg:pb-20 lg:pt-10">
@@ -142,7 +170,7 @@ function Footer() {
           <Link to="/book" className="text-link mt-8 text-primary">Book a free call</Link>
         </div>
         <div className={`${col} lg:col-span-2`}>
-          <p className="eyebrow mb-5">Pages</p>
+          <p className="eyebrow mb-3 lg:mb-5">Pages</p>
           <Link to="/work" className={a}>Work</Link>
           <Link to="/services" className={a}>Services</Link>
           <Link to="/ai-training" className={a}>AI Training</Link>
@@ -151,14 +179,14 @@ function Footer() {
           <Link to="/gallery" className={a}>Gallery</Link>
         </div>
         <div className={`${col} lg:col-span-2`}>
-          <p className="eyebrow mb-5">Elsewhere</p>
+          <p className="eyebrow mb-3 lg:mb-5">Elsewhere</p>
           <a href={contact.linkedin} {...ext} className={a}>LinkedIn</a>
           <a href={contact.x} {...ext} className={a}>X</a>
           <a href={contact.github} {...ext} className={a}>GitHub</a>
           <a href={contact.fynolabs} {...ext} className={a}>FynoLabs</a>
         </div>
         <div className={`${col} lg:col-span-2`}>
-          <p className="eyebrow mb-5">Contact</p>
+          <p className="eyebrow mb-3 lg:mb-5">Contact</p>
           <a href={`mailto:${contact.email}`} className={a}>Email</a>
           <a href={contact.phoneHref} className={a}>{contact.phone}</a>
           <a href={contact.cv} {...ext} className={a}>CV</a>
@@ -185,11 +213,13 @@ function MobileBookBar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   if (pathname.startsWith("/book")) return null;
+  // AI labs reading the AI Training page get their own first step.
+  const data = pathname.startsWith("/ai-training");
   return (
     <div
       className={`fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-4 py-3 backdrop-blur transition-transform duration-300 lg:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
     >
-      <Link to="/book" className="btn-primary w-full">Book a free 30-min call</Link>
+      <BookButton topic={data ? "data" : undefined} label={data ? "Get a free task review" : BOOK_LABEL} className="w-full" />
     </div>
   );
 }
@@ -207,6 +237,29 @@ export default function Layout() {
       </main>
       <Footer />
       <MobileBookBar />
+    </div>
+  );
+}
+
+/** Filter chips: one look on every page (Work, archive, blog), each a 44px tap target. */
+export function Filters<T extends string>({ items, value, onChange, label }: { items: { key: T; label: string; count?: number }[]; value: T; onChange: (k: T) => void; label: string }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+      {items.map((it) => {
+        const on = it.key === value;
+        return (
+          <button
+            key={it.key}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onChange(it.key)}
+            className={`inline-flex min-h-11 items-center gap-1.5 border px-4 text-small transition-colors ${on ? "border-foreground bg-foreground text-background" : "text-muted-foreground hover:border-foreground/40 hover:text-foreground"}`}
+          >
+            {it.label}
+            {it.count !== undefined && <span className={on ? "text-background/60" : "text-muted-foreground/60"}>{it.count}</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }

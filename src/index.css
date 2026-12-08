@@ -33,7 +33,8 @@
   .row-link {
     @apply flex min-h-14 items-center justify-between gap-6 border-b py-4 text-body text-foreground transition-[padding,color,border-color] duration-300 hover:border-foreground hover:pl-2;
   }
-  .text-link { @apply inline-flex items-center gap-1.5 text-small uppercase tracking-widest transition-colors; }
+  /* min-h-11: a 44px tap area on phones without changing how the link looks */
+  .text-link { @apply inline-flex min-h-11 items-center gap-1.5 text-small uppercase tracking-widest transition-colors; }
   .chip { @apply inline-flex items-center border px-3 py-1.5 text-xs text-muted-foreground; }
   .shot { @apply block w-full border bg-secondary; }
   .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 px-7 text-small font-medium transition-colors; }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Closing, SectionHead } from "../components/Layout";
+import { Closing, Filters, SectionHead } from "../components/Layout";
 import { Shot } from "../components/Shot";
 import { useTitle } from "../components/useTitle";
 import type { Category } from "../data/cases/types";
@@ -57,24 +57,18 @@ export default function Work() {
       {/* Freelance */}
       <section className="section-y border-t">
         <div className="wrap">
-          <div className="flex flex-col gap-6 border-b pb-5 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">Freelance & studio</p>
-              <h2 className="mt-4 text-3xl font-light tracking-tight">Client and studio projects <span className="text-muted-foreground">· {freelance.length}</span></h2>
-            </div>
-            <div className="flex flex-wrap gap-x-7 gap-y-3" role="tablist" aria-label="Filter projects">
-              {shownFilters.map((x) => (
-                <button
-                  key={x}
-                  role="tab"
-                  aria-selected={f === x}
-                  onClick={() => setF(x)}
-                  className={`text-eyebrow uppercase transition-colors ${f === x ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  {x} <span className="text-muted-foreground">{freelance.filter((p) => x === "All" || p.category === x).length}</span>
-                </button>
-              ))}
-            </div>
+          <SectionHead
+            eyebrow="Freelance & studio"
+            heading={<>Client and studio <span className="text-primary">projects</span></>}
+            aside="Products I designed and built for founders, agencies and product teams. Client names stay private; the work speaks for itself."
+          />
+          <div className="mt-12">
+            <Filters
+              label="Filter client projects"
+              value={f}
+              onChange={setF}
+              items={shownFilters.map((x) => ({ key: x, label: x, count: freelance.filter((p) => x === "All" || p.category === x).length }))}
+            />
           </div>
           <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-24">
             {list.map((p) => <ProjectCard key={p.slug} p={p} />)}
@@ -88,20 +82,16 @@ export default function Work() {
           <div className="wrap">
             <SectionHead
               eyebrow="The archive"
-              heading={<>{more.length} more projects, <span className="text-primary">in brief.</span></>}
-              aside={<>Earlier and smaller work, mostly designed in Figma, listed without screens or write-ups. Want to see one? <Link to="/book" className="text-foreground underline underline-offset-4 hover:text-primary">Ask me on a call</Link> and I'll walk you through the file.</>}
+              heading={<>{more.length} more projects, <span className="text-primary">in brief</span></>}
+              aside={<>Earlier and smaller work, mostly designed in Figma, listed without screens or write-ups. Want to see one? <Link to="/book" className="text-foreground underline underline-offset-4 hover:text-primary">Book a free call</Link> and I'll walk you through the file.</>}
             />
-            <div role="tablist" aria-label="Filter the archive" className="mt-16 flex flex-wrap gap-2">
-              {archiveCats.map((c) => {
-                const n = c === "All" ? more.length : more.filter((p) => p.category === c).length;
-                const on = af === c;
-                return (
-                  <button key={c} role="tab" aria-selected={on} onClick={() => { setAf(c); setOpen(false); }}
-                    className={`border px-4 py-2 text-small transition-colors ${on ? "border-foreground bg-foreground text-background" : "text-muted-foreground hover:border-foreground/40 hover:text-foreground"}`}>
-                    {c} <span className={on ? "text-background/60" : "text-muted-foreground/60"}>{n}</span>
-                  </button>
-                );
-              })}
+            <div className="mt-12">
+              <Filters
+                label="Filter the archive"
+                value={af}
+                onChange={(c) => { setAf(c); setOpen(false); }}
+                items={archiveCats.map((c) => ({ key: c, label: c, count: c === "All" ? more.length : more.filter((p) => p.category === c).length }))}
+              />
             </div>
             <ul className="mt-12 grid gap-x-14 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
               {archive.map((p, i) => (
