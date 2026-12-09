@@ -329,7 +329,7 @@ export function llmsText(full: boolean) {
   for (const p of projects) {
     const c = caseContent[p.slug];
     if (!c) continue;
-    lines.push(`- [${p.title}: ${p.short}](${ORIGIN}/work/${p.slug}) (${p.kind === "inhouse" ? "in-house" : p.kind === "own" ? "own product" : "freelance"}, ${p.category}): ${c.tagline}`);
+    lines.push(`- [${p.title}: ${p.short}](${ORIGIN}/work/${p.slug}) (${p.kind === "inhouse" ? "in-house" : p.kind === "own" ? "own product" : p.kind === "concept" ? "design concepts" : "freelance"}, ${p.category}): ${c.tagline}`);
   }
   lines.push("", "## Blog", "");
   for (const p of livePosts) {

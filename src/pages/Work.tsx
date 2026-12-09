@@ -7,6 +7,8 @@ import type { Category } from "../data/cases/types";
 import { projects } from "../data/projects";
 import { ProjectCard } from "../components/ProjectCard";
 import { Glyph } from "../components/Glyphs";
+import { ConceptGrid } from "../components/Concepts";
+import { concepts } from "../data/concepts";
 
 const filters: ("All" | Category)[] = ["All", "AI products", "SaaS", "Mobile apps", "Websites"];
 const ARCHIVE_FIRST = 12;
@@ -38,7 +40,7 @@ export default function Work() {
               </h1>
             </div>
             <p className="max-w-xl self-end text-body-lg text-muted-foreground lg:col-span-4 lg:text-xl lg:leading-relaxed">
-              My own products, client work and in-house work. Each case study shows the problem, the decisions I made and what shipped.
+              My own products, client work, concept sites and in-house work. Each case study shows the problem, the decisions I made and what shipped.
             </p>
           </div>
         </div>
@@ -72,6 +74,20 @@ export default function Work() {
           </div>
           <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-24">
             {list.map((p) => <ProjectCard key={p.slug} p={p} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* Concept sites: twenty live product sites for made-up companies. Each card opens the site itself. */}
+      <section className="section-y border-t" id="concepts">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Concept sites"
+            heading={<>{concepts.length === 20 ? "Twenty" : concepts.length} concept sites, <span className="text-primary">all live</span></>}
+            aside={<>Two for each of ten industries. Each is a full product page for a company that does not exist: designed, written, modelled in 3D and built at FynoLabs, my studio. Every card opens the live site. <Link to="/work/concept-sites" className="text-foreground underline underline-offset-4 hover:text-primary">How they were made</Link>.</>}
+          />
+          <div className="mt-16">
+            <ConceptGrid />
           </div>
         </div>
       </section>
