@@ -4,7 +4,7 @@ import { CoverArt } from "./CaseArt";
 import { images } from "../data/images";
 import { Shot } from "./Shot";
 
-export const kindLabel = (p: Project) => p.typeLabel ?? (p.kind === "inhouse" ? `In-house · ${p.title}` : p.kind === "own" ? "Own product" : "Freelance project");
+export const kindLabel = (p: Project) => p.typeLabel ?? (p.kind === "inhouse" ? `In-house · ${p.title}` : p.kind === "own" ? "Own product" : p.kind === "concept" ? "Design concepts" : "Freelance project");
 
 /** Covers close to the 4:3 frame fill it; other real screens sit framed on the grey panel. Only projects without a screen get the illustration. */
 const fitsFrame = (id: string) => {

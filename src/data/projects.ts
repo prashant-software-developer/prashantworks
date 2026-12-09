@@ -13,6 +13,13 @@ const ringoverScreens = [
   "e5ca6794e7", "95c6d5e3ee", "9889ee8f77", "21e1533cb2", "e501b9e167", "7b202b454a", "f54fc0e553", "259cef3128",
 ];
 
+/** The concept collection's pictures: the hub first, then the twenty in industry order, then the phone views. */
+const conceptScreens = [
+  "concepts/hub",
+  ...["sutra", "akasha", "prana", "nadi", "kavacha", "raksha", "nyaya", "vidhi", "dhyana", "kriya", "artha", "nidhi", "vastu", "alaya", "vidya", "bodhi", "prithvi", "surya", "medha", "chitta"].map((s) => `concepts/${s}`),
+  "concept-phones",
+];
+
 export const projects: Project[] = [
   /* ---------- In-house (employment, not client work) ---------- */
   { slug: "ringover", title: "Ringover", short: "Conversational AI for sales teams", kind: "inhouse", category: "AI products", role: "Product engineer (in-house)", scope: ["Product thinking", "UX research", "Interaction design", "UI design", "Design system", "Front-end"], platforms: ["Web", "iOS", "Android", "Browser extension"], icon: "voice", cover: "98cce517ef", screens: ringoverScreens, featured: true },
@@ -77,6 +84,9 @@ export const projects: Project[] = [
   { slug: "qriosx", title: "QriosX", short: "AI career growth companion", kind: "own", category: "AI products", role: "Design + development", scope: ["Product", "UX", "UI design", "Design system", "Front-end"], platforms: ["Web"], icon: "spark", cover: "14ea830a66", screens: ["10443a3814", "9fbde4bde5", "1f466df2b8", "0fae3984cf", "e71c65c0cb", "49b766aa43"], featured: true, legacy: ["qrios-x"] },
   { slug: "linksaver", title: "LinkSaver", short: "Smart resource manager", kind: "own", category: "SaaS", role: "Design + development", scope: ["Product", "UX", "UI design", "React", "Go back-end", "Chrome extension"], platforms: ["Web", "Chrome extension"], icon: "link", cover: "4619e38d1d", screens: ["4619e38d1d"] },
   { slug: "cognize", title: "Cognize", short: "Lightweight lead board", kind: "own", category: "SaaS", role: "Design + development", scope: ["Product", "UX", "UI design", "Front-end"], platforms: ["Web"], icon: "users", cover: "edfbf3a9f7", screens: ["edfbf3a9f7"] },
+  /* ---------- Design concepts (self-initiated at FynoLabs; the twenty sites themselves are listed in src/data/concepts.ts) ---------- */
+  { slug: "concept-sites", title: "FynoLabs Concepts", short: "Twenty concept product sites", kind: "concept", category: "Websites", role: "Design + development", scope: ["Art direction", "Web design", "3D imagery", "Motion", "Front-end"], platforms: ["Web"], icon: "layout", cover: "concepts/hub", screens: conceptScreens, status: "20 sites live" },
+
   { slug: "picstone", title: "Picstone", short: "AI story generator", kind: "own", category: "AI products", role: "Design + development", scope: ["Product", "UX", "UI design", "Front-end", "LLM prompts"], platforms: ["Web"], icon: "book", cover: "picstone-cover", screens: ["picstone-cover"] },
 ];
 

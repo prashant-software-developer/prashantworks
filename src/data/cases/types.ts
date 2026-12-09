@@ -10,7 +10,7 @@ export type IconKey =
   | "code" | "users" | "car" | "food" | "doc" | "video" | "spark" | "bell" | "map" | "star"
   | "gear" | "upload" | "home" | "graph" | "agent" | "ticket" | "box" | "megaphone" | "baby" | "terminal";
 
-export type Kind = "inhouse" | "freelance" | "own";
+export type Kind = "inhouse" | "freelance" | "own" | "concept";
 export type Category = "AI products" | "SaaS" | "Mobile apps" | "Websites";
 
 export type Audience = { who: string; need: string };

@@ -12,6 +12,8 @@ import { caseProjects as projects, hasPage, projectBySlug } from "../data/projec
 import NotFound from "./NotFound";
 import { caseFaq } from "../data/cases/faq";
 import { kindLabel, ProjectCard } from "../components/ProjectCard";
+import { ConceptGrid } from "../components/Concepts";
+import { concepts, conceptsHub } from "../data/concepts";
 
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -204,7 +206,7 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
           <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:gap-x-10 lg:grid-cols-4">
             {[
               { k: "Role", v: p.role },
-              { k: "Type", v: p.typeLabel ?? (p.kind === "inhouse" ? "In-house, full-time" : p.kind === "own" ? "My own product" : "Freelance") },
+              { k: "Type", v: p.typeLabel ?? (p.kind === "inhouse" ? "In-house, full-time" : p.kind === "own" ? "My own product" : p.kind === "concept" ? "Design concepts, self-initiated" : "Freelance") },
               { k: "Platforms", v: p.platforms.join(", ") },
               { k: "Scope", v: p.scope.slice(0, 4).join(", ") },
             ].map((f) => (
@@ -237,6 +239,18 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
           </div>
         </div>
       </section>
+
+      {/* The concept collection lists its twenty sites right here: each card opens the live site */}
+      {p.kind === "concept" && (
+        <section className="section-y border-t" id="sites">
+          <div className="wrap">
+            <Head n={++n} eyebrow="The set" title={<>All {concepts.length === 20 ? "twenty" : concepts.length}, <span className="text-primary">live</span></>} aside={<>Every card opens the site itself. They are also listed by industry at <a href={conceptsHub} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">concepts.fynolabs.si</a>.</>} />
+            <div className="mt-14">
+              <ConceptGrid first={concepts.length} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Approach: hidden for now, the decisions tell this story with less text */}
       {SHOW_APPROACH && (
@@ -364,7 +378,7 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
               <div className="lg:col-span-5">
                 <p className="eyebrow flex items-center gap-3"><span className="text-primary">{pad(++n)}</span><span className="h-px w-8 bg-border" />How it was built</p>
                 <h2 className="h-section mt-6">Designed <span className="text-primary">and built</span></h2>
-                <p className="mt-6 max-w-md text-body-lg text-muted-foreground">I designed it and wrote the code, so the design survived contact with reality.</p>
+                <p className="mt-6 max-w-md text-body-lg text-muted-foreground">{p.kind === "concept" ? "One studio drew the pages, made the pictures and wrote the code, so nothing was lost in a hand-over." : "I designed it and wrote the code, so the design survived contact with reality."}</p>
               </div>
               <div className="border-t lg:col-span-7">
                 {c.system.map((l, i) => (

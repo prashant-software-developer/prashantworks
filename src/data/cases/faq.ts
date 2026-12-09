@@ -12,7 +12,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export function caseFaq(p: Project, c: CaseContent): { q: string; a: string }[] {
   const who = c.context.audience.map((a) => lower(a.who));
   const kind =
-    p.kind === "inhouse" ? `as an in-house ${lower(p.role.replace(" (in-house)", ""))}` : p.kind === "own" ? "as his own product" : "as a freelance project";
+    p.kind === "inhouse" ? `as an in-house ${lower(p.role.replace(" (in-house)", ""))}` : p.kind === "own" ? "as his own product" : p.kind === "concept" ? "as a set of design concepts at FynoLabs, his studio" : "as a freelance project";
   return [
     { q: `What is ${p.title}?`, a: `${sentence(c.summary)}` },
     { q: `What problem does ${p.title} solve?`, a: sentence(c.context.problem) },
