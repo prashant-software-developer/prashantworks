@@ -240,13 +240,13 @@ export default function CaseStudy({ slug: fixed }: { slug?: string }) {
         </div>
       </section>
 
-      {/* The concept collection lists its twenty sites right here: each card opens the live site */}
+      {/* The concept collection lists its sites right here, with a button for each set: each card opens the live site */}
       {p.kind === "concept" && (
         <section className="section-y border-t" id="sites">
           <div className="wrap">
-            <Head n={++n} eyebrow="The set" title={<>All {concepts.length === 20 ? "twenty" : concepts.length}, <span className="text-primary">live</span></>} aside={<>Every card opens the site itself. They are also listed by industry at <a href={conceptsHub} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">concepts.fynolabs.si</a>.</>} />
-            <div className="mt-14">
-              <ConceptGrid first={concepts.length} />
+            <Head n={++n} eyebrow="The sets" title={<>All {concepts.length}, <span className="text-primary">live</span></>} aside={<>Every card opens the site itself. They are also listed by set and by industry at <a href={conceptsHub} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-primary">concepts.fynolabs.si</a>.</>} />
+            <div className="mt-12">
+              <ConceptGrid first={12} />
             </div>
           </div>
         </section>
