@@ -241,10 +241,13 @@ export default function Layout() {
   );
 }
 
-/** Filter chips: one look on every page (Work, archive, blog), each a 44px tap target. */
-export function Filters<T extends string>({ items, value, onChange, label }: { items: { key: T; label: string; count?: number }[]; value: T; onChange: (k: T) => void; label: string }) {
+/**
+ * Filters: plain words in a row, the chosen one in ink with a line under it. One look on every page (Work, archive, blog).
+ * No boxes and no counts beside the names, so a row reads the same with four choices or ten. Each word is a 44px tap target.
+ */
+export function Filters<T extends string>({ items, value, onChange, label }: { items: { key: T; label: string }[]; value: T; onChange: (k: T) => void; label: string }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={label} className="-mx-1.5 flex flex-wrap gap-x-4 md:gap-x-6">
       {items.map((it) => {
         const on = it.key === value;
         return (
@@ -253,10 +256,9 @@ export function Filters<T extends string>({ items, value, onChange, label }: { i
             type="button"
             aria-pressed={on}
             onClick={() => onChange(it.key)}
-            className={`inline-flex min-h-11 items-center gap-1.5 border px-4 text-small transition-colors ${on ? "border-foreground bg-foreground text-background" : "text-muted-foreground hover:border-foreground/40 hover:text-foreground"}`}
+            className={`relative inline-flex min-h-11 items-center px-1.5 text-body transition-colors after:absolute after:inset-x-1.5 after:bottom-1.5 after:h-px after:origin-left after:bg-foreground after:transition-transform after:duration-300 motion-reduce:after:transition-none ${on ? "text-foreground after:scale-x-100" : "text-muted-foreground after:scale-x-0 hover:text-foreground"}`}
           >
             {it.label}
-            {it.count !== undefined && <span className={on ? "text-background/60" : "text-muted-foreground/60"}>{it.count}</span>}
           </button>
         );
       })}

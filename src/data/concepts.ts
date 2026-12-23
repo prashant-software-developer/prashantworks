@@ -1,10 +1,10 @@
 /**
- * FynoLabs Concepts: 104 product pages for companies that do not exist, in five sets. Each set is made a different way.
+ * FynoLabs Concepts: 124 product pages for companies that do not exist, in six sets. Each set is made a different way.
  * Every page is live and says on the page that it is a FynoLabs design concept. The list follows the order of
  * concepts.fynolabs.si (scripts/hub/data.mjs in the fynolabs-concepts repository); add a page there and here together.
  * Pictures: public/img/concepts/<slug>-<width>.webp (the top of each page at 1440px wide). Names are unique across sets.
  */
-export type ConceptSetId = "3d" | "film" | "marble" | "halftone" | "print";
+export type ConceptSetId = "3d" | "film" | "marble" | "halftone" | "print" | "cyber";
 
 export type ConceptSet = {
   id: ConceptSetId;
@@ -25,7 +25,11 @@ export const conceptSets: ConceptSet[] = [
   { id: "marble", no: "03", name: "In marble", chip: "In marble", line: "Bright painted classical scenes, a serif headline and the product dashboard already on screen.", look: "a painted classical scene with the product dashboard in it" },
   { id: "halftone", no: "04", name: "In halftone", chip: "In halftone", line: "One quiet system for forty data products: serif, mono, hairlines, a live chart and one blue drawing dithered in code.", look: "serif type, hairlines and a blue drawing dithered in code" },
   { id: "print", no: "05", name: "In print", chip: "In print", line: "SaaS landing pages in two spot inks on paper. The name is the picture, and every page has a figure you can work.", look: "the name set large in two spot inks on paper" },
+  { id: "cyber", no: "06", name: "On watch", chip: "On watch", line: "Twenty dark sites for cybersecurity agents. Every one has its own layout, drawing and a demo you can work.", look: "a dark page with a drawing made in code" },
 ];
+
+/** "Six", for sentences that count the sets. */
+export const setsWord = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][conceptSets.length] ?? String(conceptSets.length);
 
 export type Concept = {
   set: ConceptSetId;
@@ -161,6 +165,27 @@ export const concepts: Concept[] = [
   { set: "print", slug: "sagara", name: "Sagara", kind: "Berth planning for ports and marinas", industry: "Maritime" },
   { set: "print", slug: "punar", name: "Punar", kind: "Collection rounds for recycling and waste teams", industry: "Recycling" },
   { set: "print", slug: "seva", name: "Seva", kind: "Care rotas for home care teams", industry: "Care" },
+  /* 06 On watch: twenty cybersecurity agents, under concepts.fynolabs.si/cyber/ */
+  { set: "cyber", slug: "jagara", name: "Jagara", kind: "Alert triage agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "vedha", name: "Vedha", kind: "Penetration testing agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "ropana", name: "Ropana", kind: "Vulnerability repair agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "abhijna", name: "Abhijna", kind: "Identity for AI agents", industry: "Cybersecurity" },
+  { set: "cyber", slug: "argala", name: "Argala", kind: "Gateway for agent tools", industry: "Cybersecurity" },
+  { set: "cyber", slug: "maryada", name: "Maryada", kind: "Behaviour guard for AI agents", industry: "Cybersecurity" },
+  { set: "cyber", slug: "tarka", name: "Tarka", kind: "Red team for AI assistants", industry: "Cybersecurity" },
+  { set: "cyber", slug: "maricha", name: "Maricha", kind: "Decoy agents for scams", industry: "Cybersecurity" },
+  { set: "cyber", slug: "kantha", name: "Kantha", kind: "Caller verification agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "pratirupa", name: "Pratirupa", kind: "Lookalike takedown agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "vyuha", name: "Vyuha", kind: "Cloud attack path agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "adhikara", name: "Adhikara", kind: "Access review agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "mrigaya", name: "Mrigaya", kind: "Threat hunting agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "lakshana", name: "Lakshana", kind: "Detection engineering agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "itihasa", name: "Itihasa", kind: "Breach investigation agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "vishvasa", name: "Vishvasa", kind: "Vendor risk agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "sthira", name: "Sthira", kind: "Plant security agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "kilaka", name: "Kilaka", kind: "Post-quantum migration agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "srotas", name: "Srotas", kind: "Software supply chain agent", industry: "Cybersecurity" },
+  { set: "cyber", slug: "avarana", name: "Avarana", kind: "Data leak agent", industry: "Cybersecurity" },
 ];
 
 /** How many show on the Work page before "Show all". Six fills two rows of three and three rows of two. */
