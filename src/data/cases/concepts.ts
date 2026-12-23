@@ -1,20 +1,20 @@
 import type { CaseContent } from "./types";
 
 /**
- * FynoLabs Concepts (Dec 2026): 104 product pages for made-up companies in five sets, live at concepts.fynolabs.si.
+ * FynoLabs Concepts (Dec 2026): 124 product pages for made-up companies in six sets, live at concepts.fynolabs.si.
  * Facts come from the repository's own notes (DESIGN.md, docs/, and the README of each set under scripts/) and its
  * audit reports. No client work is shown, and nothing here says more than the pages do: every one of them states
  * that it is a design concept.
  */
 export const content: Record<string, CaseContent> = {
   "concept-sites": {
-    tagline: "104 product pages for companies that do not exist, in five sets, each made a different way",
+    tagline: "124 product pages for companies that do not exist, in six sets, each made a different way",
     summary:
-      "FynoLabs Concepts is a collection of 104 live product pages, each for a made-up company: a heart-monitoring ring, a law firm with a price list, a fleet router, a tank planner for craft breweries. They come in five sets, and each set has its own way of making a page: modelled in 3D, lit like film, painted like marble, drawn in halftone and printed in two inks. Every page is designed, written and built from nothing, and every picture is made for it. They show what a product site from my studio looks like before you have one.",
+      "FynoLabs Concepts is a collection of 124 live product pages, each for a made-up company: a heart-monitoring ring, a law firm with a price list, a fleet router, a tank planner for craft breweries. They come in six sets, and each set has its own way of making a page: modelled in 3D, lit like film, painted like marble, drawn in halftone, printed in two inks and drawn in code. Every page is designed, written and built from nothing, and every picture is made for it. They show what a product site from my studio looks like before you have one.",
     seo: {
-      title: "FynoLabs Concepts: 104 concept product sites",
+      title: "FynoLabs Concepts: 124 concept product sites",
       description:
-        "104 live concept product pages in five sets: 3D renders, film-lit scenes, painted scenes, halftone drawings and two-ink print. Designed and built at FynoLabs by Prashant Kumar Singh.",
+        "124 live concept product pages in six sets: 3D renders, film-lit scenes, painted scenes, halftone drawings, two-ink print and drawings made in code. Designed and built at FynoLabs by Prashant Kumar Singh.",
       keywords: [
         "product website design",
         "landing page design concepts",
@@ -34,8 +34,8 @@ export const content: Record<string, CaseContent> = {
         { who: "Agencies", need: "Check that one system holds across a whole set of brands before bringing the studio into a build." },
       ],
       goals: [
-        "A page near most visitors' own business: 104 pages across twelve industries",
-        "Five sets, so the work shows range of taste as well as range of industry",
+        "A page near most visitors' own business: 124 pages across twelve industries",
+        "Six sets, so the work shows range of taste as well as range of industry",
         "No stock imagery and no image generator: every picture made for its page",
         "Every page says plainly that it is a concept",
       ],
@@ -59,6 +59,7 @@ export const content: Record<string, CaseContent> = {
         { name: "03 In marble", items: ["4 pages", "Painted scenes", "Dashboard in the hero"] },
         { name: "04 In halftone", items: ["40 pages", "Drawings dithered in code", "A live chart or demo"] },
         { name: "05 In print", items: ["20 pages", "Two spot inks", "A working figure"] },
+        { name: "06 On watch", items: ["20 pages", "Drawings that run in code", "A demo to work"] },
       ],
     },
     chapters: [
@@ -131,12 +132,26 @@ export const content: Record<string, CaseContent> = {
         images: ["concepts/paka", "concepts/jiva", "concepts/ojas", "concepts/sura", "concepts/shishu", "concepts/ratha", "concepts/svara", "concepts/sangraha"],
       },
       {
+        title: "On watch",
+        kicker: "Set 06 · 20 pages, drawn in code",
+        icon: "lock",
+        problem: "Security products are usually sold with a padlock on a dark gradient. And when the product is an AI agent, the first thing a buyer wants to know is what it is allowed to do on its own.",
+        thinking: [
+          "Twenty dark pages for cybersecurity agents: one that sits the night shift and sorts the alerts, one that breaks into your systems on purpose, one that keeps scammers talking, one that mends flaws in the order that matters.",
+          "No two share a layout, a typeface or a drawing. Each opens on a picture made in code that runs in the browser: a round labyrinth, a bowl mended with gold, a cloud drawn as a small city, a deer in points of light. With motion turned off, each draws one still frame.",
+          "Every page has a demo to work. On Vyuha you fix one thing and the routes to the customer data are counted again. On Srotas you dam a stream and see what still flows. On Kantha you switch between a real caller and a copy of the voice.",
+          "Every page plays one job from start to finish, including the step where the agent stops and asks a person, and has a section on its limits: how much it may do alone.",
+          "One figure on each page is real, taken from a published report, and links to where it was read. The page says that everything else on it is made up.",
+        ],
+        images: ["concepts/vyuha", "concepts/ropana", "concepts/maricha", "concepts/vedha", "concepts/jagara", "concepts/srotas", "concepts/sthira", "concepts/kilaka"],
+      },
+      {
         title: "Checked like a product",
         kicker: "Audits on every page",
         icon: "shield",
         problem: "Concept work is usually judged on one desktop screenshot. Real visitors arrive on a small phone, a short laptop or a tablet held sideways.",
         thinking: [
-          "A script opens all 104 pages and the home page on a desktop and on a phone and checks what a visitor would notice: that the page loads, that nothing on it fails to load, that no script throws, that nothing scrolls sideways, that no picture is broken and that the page says it is a design concept.",
+          "A script opens all 124 pages and the home page on a desktop and on a phone and checks what a visitor would notice: that the page loads, that nothing on it fails to load, that no script throws, that nothing scrolls sideways, that no picture is broken and that the page says it is a design concept.",
           "For the first set, an audit script also scrolls every page at nineteen real screen sizes, from a 320-pixel phone to a wide monitor, and reports text that is clipped, covered or off the screen.",
           "A second pass presses every button and drags every slider to both ends before checking again.",
           "A third check looks at what is painted behind every line of text and reports words that sit on a picture, or on a ground too close to their own colour.",
@@ -146,10 +161,10 @@ export const content: Record<string, CaseContent> = {
     ],
     decisions: [
       {
-        title: "Five looks, and one system for each",
-        problem: "One look repeated 104 times shows depth but not range, and 104 one-off designs would not look like one studio's work.",
+        title: "Six looks, and one system for each",
+        problem: "One look repeated 124 times shows depth but not range, and 124 one-off designs would not look like one studio's work.",
         alt: "Keep to one look, or design every page from a blank sheet.",
-        choice: "Five sets, each a different way of making the picture, and inside each set one written system: a shared stylesheet or a generator, with every page adding only its product, words, colours and pictures.",
+        choice: "Six sets, each a different way of making the picture, and inside each set one written system: a shared stylesheet or a generator, with every page adding only its product, words, colours and pictures.",
         why: "A visitor finds a page near their own taste as well as their own industry, and the last page of a set is as careful as the first.",
       },
       {
@@ -168,22 +183,22 @@ export const content: Record<string, CaseContent> = {
       },
     ],
     features: [
-      { icon: "layout", title: "104 pages in five sets", text: "Three dimensions, film, marble, halftone and print: five ways to make a page, across twelve industries." },
+      { icon: "layout", title: "124 pages in six sets", text: "Three dimensions, film, marble, halftone, print and code: six ways to make a page, across twelve industries." },
       { icon: "box", title: "Pictures made for each page", text: "Rendered in Blender, drawn and dithered in code, or set in type and two inks. No stock, no image generator." },
       { icon: "spark", title: "Something to use on the page", text: "A demo, a live widget, a chart or a figure that answers when you move it." },
       { icon: "shield", title: "Checked on desktop and phone", text: "Every page is opened by a script before it goes live, and the first set is audited at nineteen sizes." },
-      { icon: "link", title: "One home page", text: "concepts.fynolabs.si lists all 104 by set and by industry." },
+      { icon: "link", title: "One home page", text: "concepts.fynolabs.si lists all 124 by set and by industry." },
     ],
     system: [
       { name: "Pages", items: ["HTML and CSS", "Vite build", "Pages generated from data"] },
       { name: "Motion", items: ["GSAP and ScrollTrigger", "Lenis", "Reduced-motion states"] },
-      { name: "Pictures", items: ["Blender, scripted in Python", "NumPy and Pillow dithering", "SVG figures in two inks"] },
+      { name: "Pictures", items: ["Blender, scripted in Python", "NumPy and Pillow dithering", "SVG figures in two inks", "Canvas drawings in the browser"] },
       { name: "Checks", items: ["Playwright audits", "Desktop and phone on every page", "Legibility check"] },
       { name: "Hosting", items: ["Vercel", "One domain, 20 subdomains"] },
     ],
     outcome: [
-      "104 concept pages and a home page, live at concepts.fynolabs.si. The twenty pages of the first set each have their own subdomain.",
-      "Five sets, each with its own look and its own way of making a picture: 3D renders, scenes lit like film, painted scenes, drawings dithered in code and print in two inks.",
+      "124 concept pages and a home page, live at concepts.fynolabs.si. The twenty pages of the first set each have their own subdomain.",
+      "Six sets, each with its own look and its own way of making a picture: 3D renders, scenes lit like film, painted scenes, drawings dithered in code, print in two inks and drawings that run in the browser.",
       "Every picture made for its page, with no stock imagery, no image generator and no borrowed device mock-ups.",
       "Something to use on nearly every page: a demo, a live widget, a chart or a figure that answers when you move it.",
       "Every page opened by a script on a desktop and on a phone before release, and all twenty pages of the first set clean in the overflow audit at nineteen screen sizes.",

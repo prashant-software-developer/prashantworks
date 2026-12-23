@@ -3,7 +3,7 @@ import { Arrow } from "./Arrow";
 import { Filters } from "./Layout";
 import { Shot } from "./Shot";
 import { trackEvent } from "../analytics";
-import { CONCEPTS_FIRST, conceptAlt, conceptImage, concepts, conceptSet, conceptSets, conceptsHub, conceptUrl, type Concept, type ConceptSetId } from "../data/concepts";
+import { CONCEPTS_FIRST, conceptAlt, conceptImage, concepts, conceptSet, conceptSets, conceptsHub, conceptUrl, setsWord, type Concept, type ConceptSetId } from "../data/concepts";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -11,16 +11,16 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
  * The six shown before "Show all": every set is there, light and dark in turn.
  * After them the sets take turns, one page each, so any stretch of the mixed grid shows more than one look.
  */
-const FIRST = ["nadi", "paka", "tara", "ganita", "ambara", "dhyana"];
+const FIRST = ["nadi", "paka", "tara", "ganita", "ambara", "ropana"];
 const rest = conceptSets.map((s) => concepts.filter((c) => c.set === s.id && !FIRST.includes(c.slug)));
 const turns: Concept[] = [];
 for (let i = 0; rest.some((r) => i < r.length); i++) for (const r of rest) if (i < r.length) turns.push(r[i]);
 const ordered: Concept[] = [...FIRST.map((s) => concepts.find((c) => c.slug === s)!), ...turns];
 
 type SetKey = "all" | ConceptSetId;
-const setItems: { key: SetKey; label: string; count: number }[] = [
-  { key: "all", label: "All", count: concepts.length },
-  ...conceptSets.map((s) => ({ key: s.id as SetKey, label: s.chip, count: concepts.filter((c) => c.set === s.id).length })),
+const setItems: { key: SetKey; label: string }[] = [
+  { key: "all", label: "All" },
+  ...conceptSets.map((s) => ({ key: s.id as SetKey, label: s.chip })),
 ];
 
 /**
@@ -66,7 +66,7 @@ function HubCard() {
 }
 
 /**
- * Every concept site, in the grid every other set of cards on the site uses, with one button for each set.
+ * Every concept site, in the grid every other set of cards on the site uses, with one word to pick each set.
  * `first` shows that many until the visitor asks for the rest. Every card is in the page from the start, so the links work without scripts.
  */
 export function ConceptGrid({ first = CONCEPTS_FIRST }: { first?: number }) {
@@ -84,7 +84,7 @@ export function ConceptGrid({ first = CONCEPTS_FIRST }: { first?: number }) {
     <>
       <Filters label="Show one set of concept sites" value={set} onChange={(k) => { setSet(k); setOpen(false); }} items={setItems} />
       <p className="mt-6 max-w-2xl text-muted-foreground" aria-live="polite">
-        {info ? <><span className="text-foreground">{info.no} · {info.name}.</span> {info.line}</> : <>Five sets, each made a different way. Pick one to see only its pages.</>}
+        {info ? <><span className="text-foreground">{info.no} · {info.name}.</span> {info.line}</> : <>{setsWord} sets, each made a different way. Pick one to see only its pages.</>}
       </p>
       <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-24">
         {list.map((c, i) => (

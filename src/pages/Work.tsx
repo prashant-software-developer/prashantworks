@@ -8,7 +8,7 @@ import { projects } from "../data/projects";
 import { ProjectCard } from "../components/ProjectCard";
 import { Glyph } from "../components/Glyphs";
 import { ConceptGrid } from "../components/Concepts";
-import { concepts } from "../data/concepts";
+import { concepts, setsWord } from "../data/concepts";
 
 const filters: ("All" | Category)[] = ["All", "AI products", "SaaS", "Mobile apps", "Websites"];
 const ARCHIVE_FIRST = 12;
@@ -69,7 +69,7 @@ export default function Work() {
               label="Filter client projects"
               value={f}
               onChange={setF}
-              items={shownFilters.map((x) => ({ key: x, label: x, count: freelance.filter((p) => x === "All" || p.category === x).length }))}
+              items={shownFilters.map((x) => ({ key: x, label: x }))}
             />
           </div>
           <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-10 md:gap-y-20 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-24">
@@ -78,13 +78,13 @@ export default function Work() {
         </div>
       </section>
 
-      {/* Concept sites: live product pages for made-up companies, in five sets. Each card opens the site itself. */}
+      {/* Concept sites: live product pages for made-up companies, in six sets. Each card opens the site itself. */}
       <section className="section-y border-t" id="concepts">
         <div className="wrap">
           <SectionHead
             eyebrow="Concept sites"
             heading={<>{concepts.length} concept sites, <span className="text-primary">all live</span></>}
-            aside={<>Five sets, each with its own look: modelled in 3D, lit like film, painted like marble, drawn in halftone and printed in two inks. Each is a full product page for a company that does not exist, designed, written and built at FynoLabs, my studio. Every card opens the live site. <Link to="/work/concept-sites" className="text-foreground underline underline-offset-4 hover:text-primary">How they were made</Link>.</>}
+            aside={<>{setsWord} sets, each with its own look: modelled in 3D, lit like film, painted like marble, drawn in halftone, printed in two inks and drawn in code. Each is a full product page for a company that does not exist, designed, written and built at FynoLabs, my studio. Every card opens the live site. <Link to="/work/concept-sites" className="text-foreground underline underline-offset-4 hover:text-primary">How they were made</Link>.</>}
           />
           <div className="mt-12">
             <ConceptGrid />
@@ -106,7 +106,7 @@ export default function Work() {
                 label="Filter the archive"
                 value={af}
                 onChange={(c) => { setAf(c); setOpen(false); }}
-                items={archiveCats.map((c) => ({ key: c, label: c, count: c === "All" ? more.length : more.filter((p) => p.category === c).length }))}
+                items={archiveCats.map((c) => ({ key: c, label: c }))}
               />
             </div>
             <ul className="mt-12 grid gap-x-14 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
