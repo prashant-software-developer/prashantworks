@@ -133,10 +133,13 @@ function ChapterBlock({ c, i, open }: { c: Chapter; i: number; open: (key: strin
 }
 
 function StructureTree({ s }: { s: NonNullable<CaseContent["structure"]> }) {
+  // Wide screens: three across for three groups, five across for five to seven, and four across otherwise, so that eight sit as two even rows.
+  const n = s.groups.length;
+  const cols = n === 3 ? 3 : n >= 5 && n % 4 ? 5 : 4;
   return (
-    <div className={`grid grid-cols-2 border-t ${s.groups.length >= 5 ? "lg:grid-cols-5" : s.groups.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+    <div className={`grid grid-cols-2 border-t ${cols === 5 ? "lg:grid-cols-5" : cols === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
       {s.groups.map((g, i) => (
-        <div key={g.name} className={`border-b py-8 lg:border-b-0 lg:py-10 ${i % 2 ? "border-l pl-5 md:pl-8" : "pr-5 md:pr-8"} ${i % Math.min(s.groups.length, 5) ? "lg:border-l lg:pl-8" : "lg:border-l-0 lg:pl-0"}`}>
+        <div key={g.name} className={`border-b py-8 lg:border-b-0 lg:py-10 ${i % 2 ? "border-l pl-5 md:pl-8" : "pr-5 md:pr-8"} ${i % cols ? "lg:border-l lg:pl-8" : "lg:border-l-0 lg:pl-0"}`}>
           <p className={`eyebrow ${i === 0 ? "text-primary" : ""}`}>{g.name}</p>
           <ul className="mt-6 space-y-3">
             {g.items.map((it) => <li key={it} className="text-body-lg">{it}</li>)}

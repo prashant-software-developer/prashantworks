@@ -1,10 +1,10 @@
 /**
- * FynoLabs Concepts: 124 product pages for companies that do not exist, in six sets. Each set is made a different way.
+ * FynoLabs Concepts: 154 product pages for companies that do not exist, in eight sets. Each set is made a different way.
  * Every page is live and says on the page that it is a FynoLabs design concept. The list follows the order of
  * concepts.fynolabs.si (scripts/hub/data.mjs in the fynolabs-concepts repository); add a page there and here together.
  * Pictures: public/img/concepts/<slug>-<width>.webp (the top of each page at 1440px wide). Names are unique across sets.
  */
-export type ConceptSetId = "3d" | "film" | "marble" | "halftone" | "print" | "cyber";
+export type ConceptSetId = "3d" | "film" | "marble" | "halftone" | "print" | "cyber" | "arcade" | "move";
 
 export type ConceptSet = {
   id: ConceptSetId;
@@ -26,9 +26,11 @@ export const conceptSets: ConceptSet[] = [
   { id: "halftone", no: "04", name: "In halftone", chip: "In halftone", line: "One quiet system for forty data products: serif, mono, hairlines, a live chart and one blue drawing dithered in code.", look: "serif type, hairlines and a blue drawing dithered in code" },
   { id: "print", no: "05", name: "In print", chip: "In print", line: "SaaS landing pages in two spot inks on paper. The name is the picture, and every page has a figure you can work.", look: "the name set large in two spot inks on paper" },
   { id: "cyber", no: "06", name: "On watch", chip: "On watch", line: "Twenty dark sites for cybersecurity agents. Every one has its own layout, drawing and a demo you can work.", look: "a dark page with a drawing made in code" },
+  { id: "arcade", no: "07", name: "Press start", chip: "Press start", line: "Twenty made-up companies, twenty kinds of nineties game. Every one of these websites can be played.", look: "a page painted in pixels that plays as a nineties game" },
+  { id: "move", no: "08", name: "Made to move", chip: "Made to move", line: "Ten made-up AI and robotics companies. Every site has its own look, a drawing that moves and something to try.", look: "a page with a drawing that moves, made in code" },
 ];
 
-/** "Six", for sentences that count the sets. */
+/** "Eight", for sentences that count the sets. */
 export const setsWord = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][conceptSets.length] ?? String(conceptSets.length);
 
 export type Concept = {
@@ -186,7 +188,39 @@ export const concepts: Concept[] = [
   { set: "cyber", slug: "kilaka", name: "Kilaka", kind: "Post-quantum migration agent", industry: "Cybersecurity" },
   { set: "cyber", slug: "srotas", name: "Srotas", kind: "Software supply chain agent", industry: "Cybersecurity" },
   { set: "cyber", slug: "avarana", name: "Avarana", kind: "Data leak agent", industry: "Cybersecurity" },
+  /* 07 Press start: twenty companies, each site a different kind of nineties game, under concepts.fynolabs.si/arcade/ */
+  { set: "arcade", slug: "vanya", name: "Vanya", kind: "Tree planting", industry: "Climate" },
+  { set: "arcade", slug: "laghu", name: "Laghu", kind: "Pocket phone", industry: "Electronics" },
+  { set: "arcade", slug: "tikshna", name: "Tikshna", kind: "Hot sauce maker", industry: "Food and drink" },
+  { set: "arcade", slug: "sarathi", name: "Sarathi", kind: "Fast chargers for road trips", industry: "Energy" },
+  { set: "arcade", slug: "shikhara", name: "Shikhara", kind: "Mountain huts to rent", industry: "Travel" },
+  { set: "arcade", slug: "mela", name: "Mela", kind: "Street market planner", industry: "Events" },
+  { set: "arcade", slug: "rahasya", name: "Rahasya", kind: "Escape house", industry: "Leisure" },
+  { set: "arcade", slug: "vakya", name: "Vakya", kind: "Language school", industry: "Education" },
+  { set: "arcade", slug: "bhandara", name: "Bhandara", kind: "Self storage", industry: "Property" },
+  { set: "arcade", slug: "danta", name: "Danta", kind: "Dentist for children", industry: "Medical" },
+  { set: "arcade", slug: "vahana", name: "Vahana", kind: "House movers", industry: "Home services" },
+  { set: "arcade", slug: "vihaga", name: "Vihaga", kind: "Hot-air balloon rides", industry: "Travel" },
+  { set: "arcade", slug: "palana", name: "Palana", kind: "Neighbourhood vet", industry: "Animal health" },
+  { set: "arcade", slug: "madhura", name: "Madhura", kind: "Ice cream parlour", industry: "Food and drink" },
+  { set: "arcade", slug: "tala", name: "Tala", kind: "Dance studio", industry: "Arts and venues" },
+  { set: "arcade", slug: "phena", name: "Phena", kind: "Laundry with a pick-up round", industry: "Home services" },
+  { set: "arcade", slug: "kandara", name: "Kandara", kind: "Second-hand bookshop", industry: "Retail" },
+  { set: "arcade", slug: "pankti", name: "Pankti", kind: "Caterer for very big dinners", industry: "Food and drink" },
+  { set: "arcade", slug: "matsya", name: "Matsya", kind: "River fishing school", industry: "Leisure" },
+  { set: "arcade", slug: "paduka", name: "Paduka", kind: "Trainer and shoe repair", industry: "Trades" },
+  /* 08 Made to move: ten AI and robotics companies, under concepts.fynolabs.si/move/ */
+  { set: "move", slug: "hasta", name: "Hasta", kind: "Robot hands", industry: "Robotics" },
+  { set: "move", slug: "krama", name: "Krama", kind: "Walking robots", industry: "Robotics" },
+  { set: "move", slug: "chhaya", name: "Chhaya", kind: "Robot training data", industry: "AI" },
+  { set: "move", slug: "lochana", name: "Lochana", kind: "Robot vision", industry: "Robotics" },
+  { set: "move", slug: "vyayama", name: "Vyayama", kind: "Practice worlds for robots", industry: "AI" },
+  { set: "move", slug: "bharika", name: "Bharika", kind: "Warehouse robots", industry: "Logistics" },
+  { set: "move", slug: "shyena", name: "Shyena", kind: "Inspection drones", industry: "Energy" },
+  { set: "move", slug: "halika", name: "Halika", kind: "Weeding robots for farms", industry: "Farming" },
+  { set: "move", slug: "vimarsha", name: "Vimarsha", kind: "AI research lab", industry: "AI" },
+  { set: "move", slug: "sevaka", name: "Sevaka", kind: "A robot for the home", industry: "Robotics" },
 ];
 
-/** How many show on the Work page before "Show all". Six fills two rows of three and three rows of two. */
-export const CONCEPTS_FIRST = 6;
+/** How many show on the Work page before "Show all": one from every set. Eight fills four rows of two, and with the hub card three rows of three. */
+export const CONCEPTS_FIRST = 8;

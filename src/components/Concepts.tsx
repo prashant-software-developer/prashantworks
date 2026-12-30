@@ -8,10 +8,10 @@ import { CONCEPTS_FIRST, conceptAlt, conceptImage, concepts, conceptSet, concept
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
- * The six shown before "Show all": every set is there, light and dark in turn.
+ * The eight shown before "Show all": one from every set, light and dark in turn.
  * After them the sets take turns, one page each, so any stretch of the mixed grid shows more than one look.
  */
-const FIRST = ["nadi", "paka", "tara", "ganita", "ambara", "ropana"];
+const FIRST = ["nadi", "paka", "tara", "ganita", "sarathi", "ambara", "ropana", "hasta"];
 const rest = conceptSets.map((s) => concepts.filter((c) => c.set === s.id && !FIRST.includes(c.slug)));
 const turns: Concept[] = [];
 for (let i = 0; rest.some((r) => i < r.length); i++) for (const r of rest) if (i < r.length) turns.push(r[i]);
