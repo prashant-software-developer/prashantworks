@@ -78,13 +78,13 @@ export default function Work() {
         </div>
       </section>
 
-      {/* Concept sites: live product pages for made-up companies, in six sets. Each card opens the site itself. */}
+      {/* Concept sites: live product pages for made-up companies, in eight sets. Each card opens the site itself. */}
       <section className="section-y border-t" id="concepts">
         <div className="wrap">
           <SectionHead
             eyebrow="Concept sites"
             heading={<>{concepts.length} concept sites, <span className="text-primary">all live</span></>}
-            aside={<>{setsWord} sets, each with its own look: modelled in 3D, lit like film, painted like marble, drawn in halftone, printed in two inks and drawn in code. Each is a full product page for a company that does not exist, designed, written and built at FynoLabs, my studio. Every card opens the live site. <Link to="/work/concept-sites" className="text-foreground underline underline-offset-4 hover:text-primary">How they were made</Link>.</>}
+            aside={<>{setsWord} sets, each with its own look: modelled in 3D, lit like film, painted like marble, drawn in halftone, printed in two inks, drawn in code, painted in pixels and animated in code. Each is a full product page for a company that does not exist, designed, written and built at FynoLabs, my studio. Every card opens the live site. <Link to="/work/concept-sites" className="text-foreground underline underline-offset-4 hover:text-primary">How they were made</Link>.</>}
           />
           <div className="mt-12">
             <ConceptGrid />
